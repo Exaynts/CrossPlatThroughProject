@@ -51,28 +51,30 @@ void MealsContainerWidget::onMealAdded(Meal *meal)
     MealWidget *w = new MealWidget(meal, this);
     connect(w, &MealWidget::deleteMealRequested, this, &MealsContainerWidget::onDeleteMealRequested);
 
-    // Логирование действий с блюдами теперь идет через сигналы модели
     DishModel *model = meal->model();
 
-    // Сигнал добавления строк (блюд)
-    connect(model, &QAbstractItemModel::rowsInserted, this, [meal, model](const QModelIndex &, int first, int last) {
-        for (int i = first; i <= last; ++i) {
-            QModelIndex idx = model->index(i, 0);
-            QString name = model->data(idx, DishModel::NameRole).toString();
-            double cal = model->data(idx, DishModel::CaloriesRole).toDouble();
-            qDebug() << "[LOG] Пользователь добавил блюдо:" << name << "(" << cal << "ккал) в" << meal->name();
-        }
-    });
+    // rowsInserted(parent, first, last) — сигнатура сигнала QAbstractItemModel
+    connect(model, &QAbstractItemModel::rowsInserted, this,
+            [meal, model](const QModelIndex &parent, int first, int last) {
+                Q_UNUSED(parent);
+                for (int i = first; i <= last; ++i) {
+                    QModelIndex idx = model->index(i, 0);
+                    QString name = model->data(idx, DishModel::NameRole).toString();
+                    double cal   = model->data(idx, DishModel::CaloriesRole).toDouble();
+                    qDebug() << "[LOG] Добавлено блюдо:" << name << "(" << cal << "ккал) в" << meal->name();
+                }
+            });
 
-    // Сигнал удаления строк (блюд)
-    connect(model, &QAbstractItemModel::rowsRemoved, this, [meal](const QModelIndex &, int first, int /*last*/) {
-        qDebug() << "[LOG] Пользователь удалил блюдо из" << meal->name() << "(строка:" << first << ")";
-    });
+    connect(model, &QAbstractItemModel::rowsRemoved, this,
+            [meal](const QModelIndex &parent, int first, int last) {
+                Q_UNUSED(parent); Q_UNUSED(last);
+                qDebug() << "[LOG] Удалено блюдо из" << meal->name() << "(строка:" << first << ")";
+            });
 
-    // Сигнал полной очистки модели
-    connect(model, &QAbstractItemModel::modelReset, this, [meal]() {
-        qDebug() << "[LOG] Пользователь очистил приём пищи:" << meal->name();
-    });
+    connect(model, &QAbstractItemModel::modelReset, this,
+            [meal]() {
+                qDebug() << "[LOG] Очищен приём пищи:" << meal->name();
+            });
 
     m_mealWidgets.append(w);
     m_mealsLayout->addWidget(w);

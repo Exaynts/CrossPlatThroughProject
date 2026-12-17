@@ -200,16 +200,17 @@ void MainWindow::animateSaveButton()
 {
     if (!m_saveBtn) return;
 
-    QPropertyAnimation *anim = new QPropertyAnimation(m_saveBtn, "geometry", this);
+    // Локальная анимация, указатель в поле НЕ сохраняем → DeleteWhenStopped безопасен.
+    auto *anim = new QPropertyAnimation(m_saveBtn, "geometry", this);
     anim->setDuration(200);
     anim->setEasingCurve(QEasingCurve::InOutQuad);
 
-    QRect origRect = m_saveBtn->geometry();
-    QRect bigRect = origRect.adjusted(-5, -5, 5, 5);
+    const QRect origRect = m_saveBtn->geometry();
+    const QRect bigRect  = origRect.adjusted(-5, -5, 5, 5);
 
-    anim->setKeyValueAt(0, origRect);
+    anim->setKeyValueAt(0.0, origRect);
     anim->setKeyValueAt(0.5, bigRect);
-    anim->setKeyValueAt(1, origRect);
+    anim->setKeyValueAt(1.0, origRect);
 
     anim->start(QAbstractAnimation::DeleteWhenStopped);
 }
@@ -237,23 +238,27 @@ void MainWindow::onSaveClicked()
 
 void MainWindow::onDailyTotalChanged(double total)
 {
-    if (m_totalAnimation && m_totalAnimation->state() == QAbstractAnimation::Running) {
-        m_totalAnimation->stop();
+    // Создаём анимацию один раз и переиспользуем её.
+    if (!m_totalAnimation) {
+        m_totalAnimation = new QVariantAnimation(this);
+        m_totalAnimation->setDuration(400);
+        m_totalAnimation->setEasingCurve(QEasingCurve::OutCubic);
+
+        connect(m_totalAnimation, &QVariantAnimation::valueChanged, this,
+                [this](const QVariant &value) {
+                    m_displayedTotal = value.toDouble();
+                    if (m_summaryWidget)
+                        m_summaryWidget->updateTotal(m_displayedTotal);
+                });
     }
 
-    m_totalAnimation = new QVariantAnimation(this);
+    // Если предыдущая проигрывание ещё идёт — останавливаем (без удаления!).
+    if (m_totalAnimation->state() == QAbstractAnimation::Running)
+        m_totalAnimation->stop();
+
     m_totalAnimation->setStartValue(m_displayedTotal);
     m_totalAnimation->setEndValue(total);
-    m_totalAnimation->setDuration(400);
-    m_totalAnimation->setEasingCurve(QEasingCurve::OutCubic);
-
-    connect(m_totalAnimation, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
-        double val = value.toDouble();
-        m_displayedTotal = val;
-        m_summaryWidget->updateTotal(val);
-    });
-
-    m_totalAnimation->start(QAbstractAnimation::DeleteWhenStopped);
+    m_totalAnimation->start();
 }
 
 void MainWindow::onNormStatusChanged(NutritionDiary::NormStatus status, double total)
@@ -281,15 +286,15 @@ void MainWindow::animateDateTransition()
 {
     if (!m_mealsWidget) return;
 
-    QGraphicsOpacityEffect *effect = new QGraphicsOpacityEffect(m_mealsWidget);
+    // setGraphicsEffect забирает владение и удаляет предыдущий эффект сам.
+    auto *effect = new QGraphicsOpacityEffect(m_mealsWidget);
     m_mealsWidget->setGraphicsEffect(effect);
 
-    QPropertyAnimation *fadeIn = new QPropertyAnimation(effect, "opacity", this);
+    auto *fadeIn = new QPropertyAnimation(effect, "opacity", this);
     fadeIn->setDuration(300);
     fadeIn->setStartValue(0.0);
     fadeIn->setEndValue(1.0);
     fadeIn->setEasingCurve(QEasingCurve::InOutCubic);
-
     fadeIn->start(QAbstractAnimation::DeleteWhenStopped);
 }
 
@@ -317,33 +322,36 @@ void MainWindow::animateSettingsPanel()
 {
     if (!m_settingsGroup) return;
 
-    if (m_settingsAnimation && m_settingsAnimation->state() == QAbstractAnimation::Running) {
-        m_settingsAnimation->stop();
+    if (!m_settingsAnimation) {
+        m_settingsAnimation = new QPropertyAnimation(m_settingsGroup, "maximumHeight", this);
+        m_settingsAnimation->setDuration(300);
+        m_settingsAnimation->setEasingCurve(QEasingCurve::InOutCubic);
     }
 
-    m_settingsAnimation = new QPropertyAnimation(m_settingsGroup, "maximumHeight", this);
-    m_settingsAnimation->setDuration(300);
-    m_settingsAnimation->setEasingCurve(QEasingCurve::InOutCubic);
+    if (m_settingsAnimation->state() == QAbstractAnimation::Running)
+        m_settingsAnimation->stop();
 
     if (m_settingsGroup->isVisible()) {
+        // Сворачиваем
         m_settingsAnimation->setStartValue(m_settingsGroup->height());
         m_settingsAnimation->setEndValue(0);
         connect(m_settingsAnimation, &QPropertyAnimation::finished, this, [this] {
             m_settingsGroup->setVisible(false);
-            m_settingsBtn->setText("Настройки");
-        });
+            if (m_settingsBtn) m_settingsBtn->setText("Настройки");
+        }, Qt::SingleShotConnection);
     } else {
+        // Разворачиваем
         m_settingsGroup->setVisible(true);
         m_settingsGroup->setMaximumHeight(0);
         m_settingsAnimation->setStartValue(0);
-        m_settingsAnimation->setEndValue(200); // примерная высота
+        m_settingsAnimation->setEndValue(220);
         connect(m_settingsAnimation, &QPropertyAnimation::finished, this, [this] {
             m_settingsGroup->setMaximumHeight(QWIDGETSIZE_MAX);
-            m_settingsBtn->setText("Скрыть настройки");
-        });
+            if (m_settingsBtn) m_settingsBtn->setText("Скрыть настройки");
+        }, Qt::SingleShotConnection);
     }
 
-    m_settingsAnimation->start(QAbstractAnimation::DeleteWhenStopped);
+    m_settingsAnimation->start();
 }
 
 void MainWindow::onSettingsToggled()

@@ -65,9 +65,9 @@ private:
     QPointer<DateSelectorWidget> m_dateSelector;
     QPointer<NormWidget> m_normWidget;
 
-    QPropertyAnimation *m_settingsAnimation;
-    QVariantAnimation *m_totalAnimation;
-    double m_displayedTotal;
+    QPointer<QPropertyAnimation> m_settingsAnimation;
+    QPointer<QVariantAnimation>  m_totalAnimation;
+    double m_displayedTotal = 0.0;
 
     void onDateChanged(const QDate &date);
 };
