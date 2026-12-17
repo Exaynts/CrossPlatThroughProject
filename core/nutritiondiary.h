@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include "meal.h"
+#include <QJsonObject>
 
 class NutritionDiary : public QObject
 {

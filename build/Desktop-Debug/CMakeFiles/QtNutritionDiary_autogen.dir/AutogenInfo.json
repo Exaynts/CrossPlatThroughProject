@@ -169,6 +169,15 @@
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlTargets-none.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlAdditionalTargetInfo.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlVersionlessTargets.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestConfigVersion.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestConfigVersionImpl.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestConfig.cmake",
+		"/usr/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestDependencies.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestTargets.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestTargets-none.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestAdditionalTargetInfo.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestVersionlessTargets.cmake",
 		"/usr/share/cmake-3.28/Modules/GNUInstallDirs.cmake",
 		"/usr/share/cmake-3.28/Modules/GNUInstallDirs.cmake"
 	],
@@ -181,42 +190,6 @@
 			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/calculator.h",
 			"MU",
 			"EWIEGA46WW/moc_calculator.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/diarymanager.h",
-			"MU",
-			"TAC5DWH4SE/moc_diarymanager.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/dishmodel.h",
-			"MU",
-			"TAC5DWH4SE/moc_dishmodel.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/meal.h",
-			"MU",
-			"TAC5DWH4SE/moc_meal.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/nutritiondiary.h",
-			"MU",
-			"TAC5DWH4SE/moc_nutritiondiary.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.h",
-			"MU",
-			"QYFM2Z2WYQ/moc_diarydatabase.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.h",
-			"MU",
-			"QYFM2Z2WYQ/moc_diarystorage.cpp",
 			null
 		],
 		[
@@ -281,10 +254,10 @@
 	],
 	"MOC_INCLUDES" : 
 	[
-		"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core",
-		"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data",
 		"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/ui",
 		"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/ui/widgets",
+		"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core",
+		"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data",
 		"/usr/include/x86_64-linux-gnu/qt6/QtCore",
 		"/usr/include/x86_64-linux-gnu/qt6",
 		"/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++",
@@ -320,7 +293,10 @@
 	],
 	"MOC_PREDEFS_FILE" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/QtNutritionDiary_autogen/moc_predefs.h",
 	"MOC_RELAXED_MODE" : false,
-	"MOC_SKIP" : [],
+	"MOC_SKIP" : 
+	[
+		"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/NutritionDiaryCore_autogen/mocs_compilation.cpp"
+	],
 	"MULTI_CONFIG" : false,
 	"PARALLEL" : 2,
 	"PARSE_CACHE_FILE" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles/QtNutritionDiary_autogen.dir/ParseCache.txt",
@@ -333,36 +309,6 @@
 	[
 		[
 			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/calculator.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/diarymanager.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/dishmodel.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/meal.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/nutritiondiary.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.cpp",
 			"MU",
 			null
 		],
@@ -414,7 +360,10 @@
 	],
 	"UIC_OPTIONS" : [],
 	"UIC_SEARCH_PATHS" : [],
-	"UIC_SKIP" : [],
+	"UIC_SKIP" : 
+	[
+		"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/NutritionDiaryCore_autogen/mocs_compilation.cpp"
+	],
 	"UIC_UI_FILES" : [],
 	"VERBOSITY" : 0
 }

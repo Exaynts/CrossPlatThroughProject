@@ -1,95 +1,16 @@
 {
-    "2026-11-04": {
+    "2026-12-17": {
         "maxNorm": 2400,
         "meals": [
             {
                 "dishes": [
-                ],
-                "name": "Завтрак"
-            },
-            {
-                "dishes": [
-                ],
-                "name": "Обед"
-            },
-            {
-                "dishes": [
-                ],
-                "name": "Ужин"
-            }
-        ],
-        "minNorm": 1600
-    },
-    "2026-11-07": {
-        "maxNorm": 2500,
-        "meals": [
-            {
-                "dishes": [
-                    {
-                        "calories": 380,
-                        "name": "Булочка с джемом"
-                    },
-                    {
-                        "calories": 840,
-                        "name": "Бутерброды с салом"
-                    }
-                ],
-                "name": "Завтрак"
-            },
-            {
-                "dishes": [
-                ],
-                "name": "Обед"
-            },
-            {
-                "dishes": [
                     {
                         "calories": 480,
-                        "name": "Каша гречневая"
-                    }
-                ],
-                "name": "Ужин"
-            }
-        ],
-        "minNorm": 1500
-    },
-    "2026-11-08": {
-        "maxNorm": 2500,
-        "meals": [
-            {
-                "dishes": [
+                        "name": "Тушенка Дьявольская"
+                    },
                     {
-                        "calories": 220,
-                        "name": "Омлет"
-                    }
-                ],
-                "name": "Завтрак"
-            },
-            {
-                "dishes": [
-                    {
-                        "calories": 680,
-                        "name": "Борщ с курицей"
-                    }
-                ],
-                "name": "Обед"
-            },
-            {
-                "dishes": [
-                ],
-                "name": "Ужин"
-            }
-        ],
-        "minNorm": 1500
-    },
-    "2026-11-13": {
-        "maxNorm": 2500,
-        "meals": [
-            {
-                "dishes": [
-                    {
-                        "calories": 100,
-                        "name": "Яичница"
+                        "calories": 418,
+                        "name": "Хлеб с кунжутом"
                     }
                 ],
                 "name": "Завтрак"
@@ -105,49 +26,7 @@
                 "name": "Ужин"
             }
         ],
-        "minNorm": 1500
+        "minNorm": 1400
     },
-    "2026-11-27": {
-        "maxNorm": 2500,
-        "meals": [
-            {
-                "dishes": [
-                ],
-                "name": "Завтрак"
-            },
-            {
-                "dishes": [
-                ],
-                "name": "Обед"
-            },
-            {
-                "dishes": [
-                ],
-                "name": "Ужин"
-            }
-        ],
-        "minNorm": 1500
-    },
-    "2026-12-14": {
-        "maxNorm": 2500,
-        "meals": [
-            {
-                "dishes": [
-                ],
-                "name": "Завтрак"
-            },
-            {
-                "dishes": [
-                ],
-                "name": "Обед"
-            },
-            {
-                "dishes": [
-                ],
-                "name": "Ужин"
-            }
-        ],
-        "minNorm": 1500
-    },
-    "userName": "Jamushka"
+    "userName": "Jammy"
 }

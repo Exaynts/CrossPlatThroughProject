@@ -6,18 +6,10 @@ QtNutritionDiary_autogen/timestamp: \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/QtNutritionDiary_autogen/moc_predefs.h \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/calculator.cpp \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/calculator.h \
-	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/diarymanager.cpp \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/diarymanager.h \
-	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/dishmodel.cpp \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/dishmodel.h \
-	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/meal.cpp \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/meal.h \
-	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/nutritiondiary.cpp \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/nutritiondiary.h \
-	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.cpp \
-	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.h \
-	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.cpp \
-	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.h \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/main.cpp \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/ui/mainwindow.cpp \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/ui/mainwindow.h \
@@ -320,6 +312,7 @@ QtNutritionDiary_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/gnu/stubs.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QAbstractListModel \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QDate \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QJsonObject \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QList \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QMap \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
@@ -343,6 +336,8 @@ QtNutritionDiary_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearraylist.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearrayview.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcalendar.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcborcommon.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcborvalue.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qchar.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcompare.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcompare_impl.h \
@@ -365,6 +360,8 @@ QtNutritionDiary_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevicebase.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qiterable.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qiterator.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qjsonobject.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qjsonvalue.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qline.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qlist.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qlocale.h \
@@ -414,7 +411,9 @@ QtNutritionDiary_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qtimer.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qtmetamacros.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qtypeinfo.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qurl.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qutf8stringview.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/quuid.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qvariant.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qvarlengtharray.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qversiontagging.h \
@@ -555,6 +554,14 @@ QtNutritionDiary_autogen/timestamp: \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlTargets-none.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlTargets.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlVersionlessTargets.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestAdditionalTargetInfo.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestConfig.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestConfigVersion.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestConfigVersionImpl.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestDependencies.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestTargets-none.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestTargets.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Test/Qt6TestVersionlessTargets.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsAdditionalTargetInfo.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsConfig.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsConfigVersion.cmake \

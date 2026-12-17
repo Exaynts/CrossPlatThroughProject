@@ -2,7 +2,7 @@
 #include "normwidget.h"
 #include "diarysummarywidget.h"
 #include "mealscontainerwidget.h"
-//#include "diarystorage.h"
+#include "diarystorage.h"
 #include "diarydatabase.h"
 #include "diarymanager.h"
 #include "dateselectorwidget.h"
@@ -210,9 +210,9 @@ void MainWindow::closeEvent(QCloseEvent *event)
 #if USE_SQLITE
     DiaryDatabase::save(*m_diaryManager);
     qDebug() << "[APP] История сохранена в SQLite перед закрытием";
-//#else
-    //DiaryStorage::save(*m_diaryManager);
-    //qDebug() << "[APP] История сохранена в JSON перед закрытием";
+#else
+    DiaryStorage::save(*m_diaryManager);
+    qDebug() << "[APP] История сохранена в JSON перед закрытием";
 #endif
     event->accept();
 }

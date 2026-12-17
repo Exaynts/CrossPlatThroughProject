@@ -66,11 +66,10 @@ include CMakeFiles/QtNutritionDiary_autogen_timestamp_deps.dir/compiler_depend.m
 # Include the progress variables for this target.
 include CMakeFiles/QtNutritionDiary_autogen_timestamp_deps.dir/progress.make
 
+CMakeFiles/QtNutritionDiary_autogen_timestamp_deps: libNutritionDiaryCore.a
+CMakeFiles/QtNutritionDiary_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
 CMakeFiles/QtNutritionDiary_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
-CMakeFiles/QtNutritionDiary_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2
-CMakeFiles/QtNutritionDiary_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2
 CMakeFiles/QtNutritionDiary_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
-CMakeFiles/QtNutritionDiary_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Sql.so.6.4.2
 
 QtNutritionDiary_autogen_timestamp_deps: CMakeFiles/QtNutritionDiary_autogen_timestamp_deps
 QtNutritionDiary_autogen_timestamp_deps: CMakeFiles/QtNutritionDiary_autogen_timestamp_deps.dir/build.make

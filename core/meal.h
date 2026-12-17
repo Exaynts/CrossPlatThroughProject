@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QString>
 #include "dishmodel.h"
+#include <QJsonObject>
 
 class Meal : public QObject
 {
