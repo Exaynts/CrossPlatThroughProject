@@ -4,6 +4,8 @@
 #include <QMainWindow>
 #include <QPointer>
 #include <QTimer>
+#include <QPropertyAnimation>
+#include <QVariantAnimation>
 #include "nutritiondiary.h"
 #include "diarymanager.h"
 
@@ -40,12 +42,14 @@ private slots:
 
 private:
     void setupUi();
+    void animateSettingsPanel();
+    void animateSaveButton();
+    void animateDateTransition();
 
     DiaryManager *m_diaryManager;
     NutritionDiary *m_currentDiary;
     QTimer *m_autoSaveTimer;
 
-    // Компоненты интерфейса
     QPointer<QWidget> m_settingsGroup;
     QPointer<QFormLayout> m_settingsForm;
     QPointer<QLineEdit> m_userNameEdit;
@@ -61,7 +65,11 @@ private:
     QPointer<DateSelectorWidget> m_dateSelector;
     QPointer<NormWidget> m_normWidget;
 
+    QPropertyAnimation *m_settingsAnimation;
+    QVariantAnimation *m_totalAnimation;
+    double m_displayedTotal;
+
     void onDateChanged(const QDate &date);
 };
 
-#endif // MAINWINDOW_H
+#endif

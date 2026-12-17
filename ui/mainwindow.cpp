@@ -24,12 +24,28 @@
 #include <QTime>
 #include <QInputDialog>
 #include <QDate>
+#include <QPropertyAnimation>
+#include <QVariantAnimation>
+#include <QGraphicsOpacityEffect>
+
+#define USE_SQLITE 1
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , m_diaryManager(new DiaryManager(this))
+    , m_settingsAnimation(nullptr)
+    , m_totalAnimation(nullptr)
+    , m_displayedTotal(0.0)
 {
+#if USE_SQLITE
+    DiaryDatabase::migrateFromJsonIfEmpty(*m_diaryManager);
     DiaryDatabase::load(*m_diaryManager);
+    qDebug() << "[INIT] Загружено из SQLite";
+#else
+    DiaryStorage::load(*m_diaryManager);
+    qDebug() << "[INIT] Загружено из JSON";
+#endif
+
     m_currentDiary = m_diaryManager->getDiary(QDate::currentDate());
 
     setupUi();
@@ -42,10 +58,16 @@ MainWindow::MainWindow(QWidget *parent)
 
     m_autoSaveTimer = new QTimer(this);
     m_autoSaveTimer->setInterval(60000);
-    connect(m_autoSaveTimer, &QTimer::timeout, this, [this]() {
+    connect(m_autoSaveTimer, &QTimer::timeout, this, [this] {
+#if USE_SQLITE
         if (DiaryDatabase::save(*m_diaryManager)) {
-            qDebug() << "[AUTO-SAVE] История сохранена в" << QTime::currentTime().toString("hh:mm:ss");
+            qDebug() << "[AUTO-SAVE] История сохранена в SQLite в" << QTime::currentTime().toString("hh:mm:ss");
         }
+#else
+        if (DiaryStorage::save(*m_diaryManager)) {
+            qDebug() << "[AUTO-SAVE] История сохранена в JSON в" << QTime::currentTime().toString("hh:mm:ss");
+        }
+#endif
     });
     m_autoSaveTimer->start();
     m_dateSelector->setHighlightedDates(m_diaryManager->datesWithRecords());
@@ -174,26 +196,64 @@ void MainWindow::onDeleteClicked()
     }
 }
 
-void MainWindow::onSaveClicked()
+void MainWindow::animateSaveButton()
 {
-    // Сохраняем ВСЮ историю через менеджер
-    if (DiaryDatabase::save(*m_diaryManager)) {
-        QMessageBox::information(this, "Успех", "История сохранена в " + QFileInfo(DiaryDatabase::defaultFilePath()).fileName());
-    } else {
-        QMessageBox::warning(this, "Ошибка", "Не удалось сохранить данные.");
-    }
+    if (!m_saveBtn) return;
+
+    QPropertyAnimation *anim = new QPropertyAnimation(m_saveBtn, "geometry", this);
+    anim->setDuration(200);
+    anim->setEasingCurve(QEasingCurve::InOutQuad);
+
+    QRect origRect = m_saveBtn->geometry();
+    QRect bigRect = origRect.adjusted(-5, -5, 5, 5);
+
+    anim->setKeyValueAt(0, origRect);
+    anim->setKeyValueAt(0.5, bigRect);
+    anim->setKeyValueAt(1, origRect);
+
+    anim->start(QAbstractAnimation::DeleteWhenStopped);
 }
 
-void MainWindow::onSettingsToggled()
+void MainWindow::onSaveClicked()
 {
-    bool isVisible = m_settingsGroup->isVisible();
-    m_settingsGroup->setVisible(!isVisible);
-    m_settingsBtn->setText(isVisible ? "Настройки" : "Скрыть настройки");
+#if USE_SQLITE
+    if (DiaryDatabase::save(*m_diaryManager)) {
+        animateSaveButton();
+        QMessageBox::information(this, "Успех",
+                                 "История сохранена в SQLite: " + QFileInfo(DiaryDatabase::defaultFilePath()).fileName());
+    } else {
+        QMessageBox::warning(this, "Ошибка", "Не удалось сохранить данные в SQLite.");
+    }
+#else
+    if (DiaryStorage::save(*m_diaryManager)) {
+        animateSaveButton();
+        QMessageBox::information(this, "Успех",
+                                 "История сохранена в JSON: " + QFileInfo(DiaryStorage::defaultFilePath()).fileName());
+    } else {
+        QMessageBox::warning(this, "Ошибка", "Не удалось сохранить данные в JSON.");
+    }
+#endif
 }
 
 void MainWindow::onDailyTotalChanged(double total)
 {
-    m_summaryWidget->updateTotal(total);
+    if (m_totalAnimation && m_totalAnimation->state() == QAbstractAnimation::Running) {
+        m_totalAnimation->stop();
+    }
+
+    m_totalAnimation = new QVariantAnimation(this);
+    m_totalAnimation->setStartValue(m_displayedTotal);
+    m_totalAnimation->setEndValue(total);
+    m_totalAnimation->setDuration(400);
+    m_totalAnimation->setEasingCurve(QEasingCurve::OutCubic);
+
+    connect(m_totalAnimation, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
+        double val = value.toDouble();
+        m_displayedTotal = val;
+        m_summaryWidget->updateTotal(val);
+    });
+
+    m_totalAnimation->start(QAbstractAnimation::DeleteWhenStopped);
 }
 
 void MainWindow::onNormStatusChanged(NutritionDiary::NormStatus status, double total)
@@ -217,6 +277,22 @@ void MainWindow::closeEvent(QCloseEvent *event)
     event->accept();
 }
 
+void MainWindow::animateDateTransition()
+{
+    if (!m_mealsWidget) return;
+
+    QGraphicsOpacityEffect *effect = new QGraphicsOpacityEffect(m_mealsWidget);
+    m_mealsWidget->setGraphicsEffect(effect);
+
+    QPropertyAnimation *fadeIn = new QPropertyAnimation(effect, "opacity", this);
+    fadeIn->setDuration(300);
+    fadeIn->setStartValue(0.0);
+    fadeIn->setEndValue(1.0);
+    fadeIn->setEasingCurve(QEasingCurve::InOutCubic);
+
+    fadeIn->start(QAbstractAnimation::DeleteWhenStopped);
+}
+
 void MainWindow::onDateChanged(const QDate &date)
 {
     if (m_currentDiary) {
@@ -226,14 +302,58 @@ void MainWindow::onDateChanged(const QDate &date)
     m_currentDiary = m_diaryManager->getDiary(date);
     m_mealsWidget->setDiary(m_currentDiary);
 
-    // Подключаем сигналы к новому дню
     connect(m_currentDiary, &NutritionDiary::dailyTotalChanged, this, &MainWindow::onDailyTotalChanged);
     connect(m_currentDiary, &NutritionDiary::normStatusChanged, this, &MainWindow::onNormStatusChanged);
 
-    // Принудительно обновляем интерфейс
     onDailyTotalChanged(m_currentDiary->dailyTotal());
     onNormStatusChanged(m_currentDiary->normStatus(), m_currentDiary->dailyTotal());
 
-    // Обновляем подсветку дат с записями в календаре
     m_dateSelector->setHighlightedDates(m_diaryManager->datesWithRecords());
+
+    animateDateTransition();
 }
+
+void MainWindow::animateSettingsPanel()
+{
+    if (!m_settingsGroup) return;
+
+    if (m_settingsAnimation && m_settingsAnimation->state() == QAbstractAnimation::Running) {
+        m_settingsAnimation->stop();
+    }
+
+    m_settingsAnimation = new QPropertyAnimation(m_settingsGroup, "maximumHeight", this);
+    m_settingsAnimation->setDuration(300);
+    m_settingsAnimation->setEasingCurve(QEasingCurve::InOutCubic);
+
+    if (m_settingsGroup->isVisible()) {
+        m_settingsAnimation->setStartValue(m_settingsGroup->height());
+        m_settingsAnimation->setEndValue(0);
+        connect(m_settingsAnimation, &QPropertyAnimation::finished, this, [this] {
+            m_settingsGroup->setVisible(false);
+            m_settingsBtn->setText("Настройки");
+        });
+    } else {
+        m_settingsGroup->setVisible(true);
+        m_settingsGroup->setMaximumHeight(0);
+        m_settingsAnimation->setStartValue(0);
+        m_settingsAnimation->setEndValue(200); // примерная высота
+        connect(m_settingsAnimation, &QPropertyAnimation::finished, this, [this] {
+            m_settingsGroup->setMaximumHeight(QWIDGETSIZE_MAX);
+            m_settingsBtn->setText("Скрыть настройки");
+        });
+    }
+
+    m_settingsAnimation->start(QAbstractAnimation::DeleteWhenStopped);
+}
+
+void MainWindow::onSettingsToggled()
+{
+    animateSettingsPanel();
+}
+
+//void MainWindow::onSettingsToggled()
+//{
+//    bool isVisible = m_settingsGroup->isVisible();
+//    m_settingsGroup->setVisible(!isVisible);
+//    m_settingsBtn->setText(isVisible ? "Настройки" : "Скрыть настройки");
+//}
