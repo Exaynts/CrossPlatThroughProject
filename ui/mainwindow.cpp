@@ -2,7 +2,8 @@
 #include "normwidget.h"
 #include "diarysummarywidget.h"
 #include "mealscontainerwidget.h"
-#include "diarystorage.h"
+//#include "diarystorage.h"
+#include "diarydatabase.h"
 #include "diarymanager.h"
 #include "dateselectorwidget.h"
 
@@ -28,7 +29,7 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , m_diaryManager(new DiaryManager(this))
 {
-    DiaryStorage::load(*m_diaryManager);
+    DiaryDatabase::load(*m_diaryManager);
     m_currentDiary = m_diaryManager->getDiary(QDate::currentDate());
 
     setupUi();
@@ -42,7 +43,7 @@ MainWindow::MainWindow(QWidget *parent)
     m_autoSaveTimer = new QTimer(this);
     m_autoSaveTimer->setInterval(60000);
     connect(m_autoSaveTimer, &QTimer::timeout, this, [this]() {
-        if (DiaryStorage::save(*m_diaryManager)) {
+        if (DiaryDatabase::save(*m_diaryManager)) {
             qDebug() << "[AUTO-SAVE] История сохранена в" << QTime::currentTime().toString("hh:mm:ss");
         }
     });
@@ -59,7 +60,7 @@ MainWindow::~MainWindow()
 
 void MainWindow::setupUi()
 {
-    setWindowTitle("Дневник питания (Адаптивный интерфейс)");
+    setWindowTitle("Дневник питания");
     resize(600, 800);
 
     QWidget *central = new QWidget(this);
@@ -176,8 +177,8 @@ void MainWindow::onDeleteClicked()
 void MainWindow::onSaveClicked()
 {
     // Сохраняем ВСЮ историю через менеджер
-    if (DiaryStorage::save(*m_diaryManager)) {
-        QMessageBox::information(this, "Успех", "История сохранена в " + QFileInfo(DiaryStorage::defaultFilePath()).fileName());
+    if (DiaryDatabase::save(*m_diaryManager)) {
+        QMessageBox::information(this, "Успех", "История сохранена в " + QFileInfo(DiaryDatabase::defaultFilePath()).fileName());
     } else {
         QMessageBox::warning(this, "Ошибка", "Не удалось сохранить данные.");
     }
@@ -206,8 +207,13 @@ void MainWindow::closeEvent(QCloseEvent *event)
         m_autoSaveTimer->stop();
     }
     // Сохраняем всю историю перед выходом
-    DiaryStorage::save(*m_diaryManager);
-    qDebug() << "[APP] История сохранена перед закрытием";
+#if USE_SQLITE
+    DiaryDatabase::save(*m_diaryManager);
+    qDebug() << "[APP] История сохранена в SQLite перед закрытием";
+//#else
+    //DiaryStorage::save(*m_diaryManager);
+    //qDebug() << "[APP] История сохранена в JSON перед закрытием";
+#endif
     event->accept();
 }
 

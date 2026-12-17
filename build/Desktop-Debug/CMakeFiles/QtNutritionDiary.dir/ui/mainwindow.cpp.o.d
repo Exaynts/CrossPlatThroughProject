@@ -367,7 +367,7 @@ CMakeFiles/QtNutritionDiary.dir/ui/mainwindow.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QSignalBlocker \
  /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/ui/widgets/diarysummarywidget.h \
  /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/ui/widgets/mealscontainerwidget.h \
- /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.h \
+ /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.h \
  /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/ui/widgets/dateselectorwidget.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QDebug \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qdebug.h \

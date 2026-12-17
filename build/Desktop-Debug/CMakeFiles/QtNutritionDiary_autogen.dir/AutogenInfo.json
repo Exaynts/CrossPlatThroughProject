@@ -160,6 +160,15 @@
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsAdditionalTargetInfo.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsVersionlessTargets.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsMacros.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlConfigVersion.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlConfigVersionImpl.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlConfig.cmake",
+		"/usr/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlDependencies.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlTargets.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlTargets-none.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlAdditionalTargetInfo.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlVersionlessTargets.cmake",
 		"/usr/share/cmake-3.28/Modules/GNUInstallDirs.cmake",
 		"/usr/share/cmake-3.28/Modules/GNUInstallDirs.cmake"
 	],
@@ -196,6 +205,12 @@
 			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/nutritiondiary.h",
 			"MU",
 			"TAC5DWH4SE/moc_nutritiondiary.cpp",
+			null
+		],
+		[
+			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.h",
+			"MU",
+			"QYFM2Z2WYQ/moc_diarydatabase.cpp",
 			null
 		],
 		[
@@ -256,7 +271,7 @@
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
 	"INCLUDE_DIR" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/QtNutritionDiary_autogen/include",
 	"MOC_COMPILATION_FILE" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/QtNutritionDiary_autogen/mocs_compilation.cpp",
-	"MOC_DEFINITIONS" : [ "QT_CORE_LIB", "QT_GUI_LIB", "QT_WIDGETS_LIB" ],
+	"MOC_DEFINITIONS" : [ "QT_CORE_LIB", "QT_GUI_LIB", "QT_SQL_LIB", "QT_WIDGETS_LIB" ],
 	"MOC_DEPEND_FILTERS" : 
 	[
 		[
@@ -275,6 +290,7 @@
 		"/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++",
 		"/usr/include/x86_64-linux-gnu/qt6/QtGui",
 		"/usr/include/x86_64-linux-gnu/qt6/QtWidgets",
+		"/usr/include/x86_64-linux-gnu/qt6/QtSql",
 		"/usr/include",
 		"/usr/include/c++/13",
 		"/usr/include/x86_64-linux-gnu/c++/13",
@@ -337,6 +353,11 @@
 		],
 		[
 			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/nutritiondiary.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.cpp",
 			"MU",
 			null
 		],

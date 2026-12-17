@@ -15,6 +15,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/dishmodel.cpp" "CMakeFiles/QtNutritionDiary.dir/core/dishmodel.cpp.o" "gcc" "CMakeFiles/QtNutritionDiary.dir/core/dishmodel.cpp.o.d"
   "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/meal.cpp" "CMakeFiles/QtNutritionDiary.dir/core/meal.cpp.o" "gcc" "CMakeFiles/QtNutritionDiary.dir/core/meal.cpp.o.d"
   "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/nutritiondiary.cpp" "CMakeFiles/QtNutritionDiary.dir/core/nutritiondiary.cpp.o" "gcc" "CMakeFiles/QtNutritionDiary.dir/core/nutritiondiary.cpp.o.d"
+  "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.cpp" "CMakeFiles/QtNutritionDiary.dir/data/diarydatabase.cpp.o" "gcc" "CMakeFiles/QtNutritionDiary.dir/data/diarydatabase.cpp.o.d"
   "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.cpp" "CMakeFiles/QtNutritionDiary.dir/data/diarystorage.cpp.o" "gcc" "CMakeFiles/QtNutritionDiary.dir/data/diarystorage.cpp.o.d"
   "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/main.cpp" "CMakeFiles/QtNutritionDiary.dir/main.cpp.o" "gcc" "CMakeFiles/QtNutritionDiary.dir/main.cpp.o.d"
   "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/ui/mainwindow.cpp" "CMakeFiles/QtNutritionDiary.dir/ui/mainwindow.cpp.o" "gcc" "CMakeFiles/QtNutritionDiary.dir/ui/mainwindow.cpp.o.d"

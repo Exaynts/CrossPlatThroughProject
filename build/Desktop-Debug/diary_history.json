@@ -82,5 +82,72 @@
         ],
         "minNorm": 1500
     },
+    "2026-11-13": {
+        "maxNorm": 2500,
+        "meals": [
+            {
+                "dishes": [
+                    {
+                        "calories": 100,
+                        "name": "Яичница"
+                    }
+                ],
+                "name": "Завтрак"
+            },
+            {
+                "dishes": [
+                ],
+                "name": "Обед"
+            },
+            {
+                "dishes": [
+                ],
+                "name": "Ужин"
+            }
+        ],
+        "minNorm": 1500
+    },
+    "2026-11-27": {
+        "maxNorm": 2500,
+        "meals": [
+            {
+                "dishes": [
+                ],
+                "name": "Завтрак"
+            },
+            {
+                "dishes": [
+                ],
+                "name": "Обед"
+            },
+            {
+                "dishes": [
+                ],
+                "name": "Ужин"
+            }
+        ],
+        "minNorm": 1500
+    },
+    "2026-12-14": {
+        "maxNorm": 2500,
+        "meals": [
+            {
+                "dishes": [
+                ],
+                "name": "Завтрак"
+            },
+            {
+                "dishes": [
+                ],
+                "name": "Обед"
+            },
+            {
+                "dishes": [
+                ],
+                "name": "Ужин"
+            }
+        ],
+        "minNorm": 1500
+    },
     "userName": "Jamushka"
 }

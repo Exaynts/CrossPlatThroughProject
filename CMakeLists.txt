@@ -10,7 +10,7 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Debug)
 endif()
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Sql)
 
 qt_standard_project_setup()
 
@@ -23,6 +23,7 @@ qt_add_executable(QtNutritionDiary
     ui/widgets/dateselectorwidget.h ui/widgets/dateselectorwidget.cpp
     core/dishmodel.h core/dishmodel.cpp
     ui/widgets/dishdelegate.h ui/widgets/dishdelegate.cpp
+    data/diarydatabase.h data/diarydatabase.cpp
 )
 
 target_sources(QtNutritionDiary PRIVATE
@@ -32,6 +33,7 @@ target_sources(QtNutritionDiary PRIVATE
     core/dishmodel.cpp core/dishmodel.h
     
     data/diarystorage.cpp data/diarystorage.h
+    data/diarydatabase.cpp data/diarydatabase.h
     
     ui/mainwindow.cpp ui/mainwindow.h
     
@@ -55,6 +57,7 @@ target_link_libraries(QtNutritionDiary PRIVATE
     Qt6::Core 
     Qt6::Gui 
     Qt6::Widgets
+    Qt6::Sql
 )
 
 include(GNUInstallDirs)

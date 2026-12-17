@@ -7,7 +7,7 @@
 				{
 					"build" : ".",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Debug-d2efa0559cf9ce1273c6.json",
+					"jsonFile" : "directory-.-Debug-84c153fd076e2a282e88.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.16"
@@ -44,7 +44,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "QtNutritionDiary::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-QtNutritionDiary-Debug-48e95db719cc927ca1f7.json",
+					"jsonFile" : "target-QtNutritionDiary-Debug-f608f20f8f620592f849.json",
 					"name" : "QtNutritionDiary",
 					"projectIndex" : 0
 				},

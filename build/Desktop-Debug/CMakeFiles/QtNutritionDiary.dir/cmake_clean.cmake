@@ -14,6 +14,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/QtNutritionDiary.dir/core/meal.cpp.o.d"
   "CMakeFiles/QtNutritionDiary.dir/core/nutritiondiary.cpp.o"
   "CMakeFiles/QtNutritionDiary.dir/core/nutritiondiary.cpp.o.d"
+  "CMakeFiles/QtNutritionDiary.dir/data/diarydatabase.cpp.o"
+  "CMakeFiles/QtNutritionDiary.dir/data/diarydatabase.cpp.o.d"
   "CMakeFiles/QtNutritionDiary.dir/data/diarystorage.cpp.o"
   "CMakeFiles/QtNutritionDiary.dir/data/diarystorage.cpp.o.d"
   "CMakeFiles/QtNutritionDiary.dir/main.cpp.o"
