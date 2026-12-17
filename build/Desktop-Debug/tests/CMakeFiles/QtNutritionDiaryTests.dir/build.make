@@ -218,6 +218,7 @@ tests/QtNutritionDiaryTests: /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2
 tests/QtNutritionDiaryTests: /usr/lib/x86_64-linux-gnu/libGLX.so
 tests/QtNutritionDiaryTests: /usr/lib/x86_64-linux-gnu/libOpenGL.so
 tests/QtNutritionDiaryTests: /usr/lib/x86_64-linux-gnu/libQt6Sql.so.6.4.2
+tests/QtNutritionDiaryTests: /usr/lib/x86_64-linux-gnu/libQt6Network.so.6.4.2
 tests/QtNutritionDiaryTests: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
 tests/QtNutritionDiaryTests: tests/CMakeFiles/QtNutritionDiaryTests.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable QtNutritionDiaryTests"

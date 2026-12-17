@@ -6,6 +6,8 @@
 #include "diarydatabase.h"
 #include "diarymanager.h"
 #include "dateselectorwidget.h"
+#include "networkmanager.h"
+#include "networkdiscovery.h"
 
 #include <QDebug>
 #include <QWidget>
@@ -27,8 +29,10 @@
 #include <QPropertyAnimation>
 #include <QVariantAnimation>
 #include <QGraphicsOpacityEffect>
+#include <QHostAddress>
 
 #define USE_SQLITE 1
+
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -36,6 +40,8 @@ MainWindow::MainWindow(QWidget *parent)
     , m_settingsAnimation(nullptr)
     , m_totalAnimation(nullptr)
     , m_displayedTotal(0.0)
+    , m_networkManager(new NetworkManager(this))
+    , m_networkDiscovery(new NetworkDiscovery(this))
 {
 #if USE_SQLITE
     DiaryDatabase::migrateFromJsonIfEmpty(*m_diaryManager);
@@ -50,6 +56,11 @@ MainWindow::MainWindow(QWidget *parent)
 
     setupUi();
 
+    // Подключение сетевых сигналов
+    connect(m_networkManager, &NetworkManager::catalogLoaded, this, &MainWindow::onCatalogLoaded);
+    connect(m_networkManager, &NetworkManager::loadError, this, &MainWindow::onNetworkError);
+    connect(m_networkDiscovery, &NetworkDiscovery::deviceFound, this, &MainWindow::onDeviceFound);
+
     connect(m_currentDiary, &NutritionDiary::dailyTotalChanged, this, &MainWindow::onDailyTotalChanged);
     connect(m_currentDiary, &NutritionDiary::normStatusChanged, this, &MainWindow::onNormStatusChanged);
 
@@ -61,11 +72,11 @@ MainWindow::MainWindow(QWidget *parent)
     connect(m_autoSaveTimer, &QTimer::timeout, this, [this] {
 #if USE_SQLITE
         if (DiaryDatabase::save(*m_diaryManager)) {
-            qDebug() << "[AUTO-SAVE] История сохранена в SQLite в" << QTime::currentTime().toString("hh:mm:ss");
+            qDebug() << "[AUTO-SAVE] SQLite" << QTime::currentTime().toString("hh:mm:ss");
         }
 #else
         if (DiaryStorage::save(*m_diaryManager)) {
-            qDebug() << "[AUTO-SAVE] История сохранена в JSON в" << QTime::currentTime().toString("hh:mm:ss");
+            qDebug() << "[AUTO-SAVE] JSON" << QTime::currentTime().toString("hh:mm:ss");
         }
 #endif
     });
@@ -126,6 +137,17 @@ void MainWindow::setupUi()
     actionLayout->addStretch(); // Прижимаем "Сохранить" и "Настройки" вправо
     actionLayout->addWidget(m_saveBtn);
     actionLayout->addWidget(m_settingsBtn);
+
+    // СЕТЕВЫЕ КНОПКИ
+    m_loadCatalogBtn = new QPushButton("📥 Загрузить справочник", central);
+    m_discoverBtn = new QPushButton("🔍 Найти устройства", central);
+
+    actionLayout->addStretch();
+    actionLayout->addWidget(m_loadCatalogBtn);
+    actionLayout->addWidget(m_discoverBtn);
+
+    connect(m_loadCatalogBtn, &QPushButton::clicked, this, &MainWindow::onLoadCatalogClicked);
+    connect(m_discoverBtn, &QPushButton::clicked, this, &MainWindow::onDiscoverDevicesClicked);
 
     mainLayout->addLayout(actionLayout);
 
@@ -365,3 +387,69 @@ void MainWindow::onSettingsToggled()
 //    m_settingsGroup->setVisible(!isVisible);
 //    m_settingsBtn->setText(isVisible ? "Настройки" : "Скрыть настройки");
 //}
+
+void MainWindow::onLoadCatalogClicked()
+{
+    // Пример URL: GitHub Raw или любой HTTP-сервер с JSON
+    // Формат JSON: [{"name": "Борщ", "calories": 120}, {"name": "Каша", "calories": 250}]
+    QString url = QInputDialog::getText(this, "Загрузка справочника",
+                                        "URL справочника блюд (JSON):",
+                                        QLineEdit::Normal,
+                                        "https://raw.githubusercontent.com/Exaynts/CrossPlatThroughProject/main/data/dishes_catalog.json");
+    if (!url.isEmpty()) {
+        m_loadCatalogBtn->setEnabled(false);
+        m_loadCatalogBtn->setText("Загрузка...");
+        m_networkManager->loadDishesCatalog(url);
+    }
+}
+
+void MainWindow::onCatalogLoaded(const QList<DishInfo> &dishes)
+{
+    m_loadCatalogBtn->setEnabled(true);
+    m_loadCatalogBtn->setText("📥 Загрузить справочник");
+
+    if (dishes.isEmpty()) {
+        QMessageBox::information(this, "Справочник", "Справочник пуст или не удалось распарсить данные.");
+        return;
+    }
+
+    // Показываем список загруженных блюд
+    QString text = QString("Загружено %1 блюд:\n\n").arg(dishes.size());
+    for (const DishInfo &dish : dishes) {
+        text += QString("• %1 — %2 ккал\n").arg(dish.name).arg(dish.calories);
+    }
+
+    QMessageBox::information(this, "Справочник блюд загружен", text);
+    qDebug() << "[NETWORK] Справочник загружен:" << dishes.size() << "блюд";
+}
+
+void MainWindow::onNetworkError(const QString &error)
+{
+    m_loadCatalogBtn->setEnabled(true);
+    m_loadCatalogBtn->setText("📥 Загрузить справочник");
+    QMessageBox::warning(this, "Ошибка сети", "Не удалось загрузить справочник:\n" + error);
+}
+
+void MainWindow::onDiscoverDevicesClicked()
+{
+    m_discoverBtn->setEnabled(false);
+    m_discoverBtn->setText("Поиск...");
+    m_networkDiscovery->discoverDevices();
+
+    // Через 3 секунды возвращаем кнопку в исходное состояние
+    QTimer::singleShot(3000, this, [this] {
+        m_discoverBtn->setEnabled(true);
+        m_discoverBtn->setText("🔍 Найти устройства");
+    });
+
+    QMessageBox::information(this, "Поиск устройств",
+                             "Отправлен broadcast-запрос в локальную сеть.\n"
+                             "Ожидаем ответы от других устройств с приложением...");
+}
+
+void MainWindow::onDeviceFound(const QString &deviceId, const QHostAddress &address)
+{
+    QMessageBox::information(this, "Устройство найдено",
+                             QString("ID: %1\nАдрес: %2").arg(deviceId).arg(address.toString()));
+    qDebug() << "[NETWORK] Устройство:" << deviceId << "по адресу" << address.toString();
+}

@@ -16,6 +16,10 @@ NutritionDiaryCore_autogen/timestamp: \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.h \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.cpp \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.h \
+	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkmanager.cpp \
+	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkmanager.h \
+	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/networkdiscovery.cpp \
+	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/networkdiscovery.h \
 	/usr/include/alloca.h \
 	/usr/include/asm-generic/errno-base.h \
 	/usr/include/asm-generic/errno.h \
@@ -301,11 +305,16 @@ NutritionDiaryCore_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/gnu/stubs.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QAbstractListModel \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QDate \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QFlags \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QJsonObject \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QList \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QMap \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QMetaType \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QSharedDataPointer \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QUrl \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qabstractitemmodel.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qalgorithms.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qanystringview.h \
@@ -332,6 +341,7 @@ NutritionDiaryCore_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainerinfo.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainertools_impl.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcontiguouscache.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcryptographichash.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qdatastream.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qdatetime.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qdebug.h \
@@ -342,6 +352,7 @@ NutritionDiaryCore_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qglobalstatic.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qhash.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qhashfunctions.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevice.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevicebase.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qiterable.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qiterator.h \
@@ -395,6 +406,25 @@ NutritionDiaryCore_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qvariant.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qvarlengtharray.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qversiontagging.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkAccessManager \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslConfiguration \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslPreSharedKeyAuthenticator \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QUdpSocket \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qabstractsocket.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhostaddress.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkaccessmanager.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkrequest.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qssl.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslcertificate.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslconfiguration.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslerror.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslpresharedkeyauthenticator.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslsocket.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtcpsocket.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetwork-config.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkexports.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkglobal.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qudpsocket.h \
 	/usr/include/x86_64-linux-gnu/sys/cdefs.h \
 	/usr/include/x86_64-linux-gnu/sys/select.h \
 	/usr/include/x86_64-linux-gnu/sys/syscall.h \
@@ -477,6 +507,14 @@ NutritionDiaryCore_autogen/timestamp: \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsTargets-none.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsTargets.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsVersionlessTargets.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfig.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkDependencies.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets-none.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkVersionlessTargets.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlAdditionalTargetInfo.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlConfig.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Sql/Qt6SqlConfigVersion.cmake \

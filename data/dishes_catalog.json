@@ -1,0 +1,12 @@
+[
+    {"name": "Борщ", "calories": 120},
+    {"name": "Каша овсяная", "calories": 250},
+    {"name": "Хлеб белый", "calories": 80},
+    {"name": "Молоко", "calories": 60},
+    {"name": "Яблоко", "calories": 50},
+    {"name": "Куриная грудка", "calories": 165},
+    {"name": "Рис отварной", "calories": 130},
+    {"name": "Суп куриный", "calories": 90},
+    {"name": "Салат Цезарь", "calories": 180},
+    {"name": "Паста Карбонара", "calories": 450}
+]

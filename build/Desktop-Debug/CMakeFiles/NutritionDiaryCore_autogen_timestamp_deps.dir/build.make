@@ -72,6 +72,7 @@ CMakeFiles/NutritionDiaryCore_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 CMakeFiles/NutritionDiaryCore_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2
 CMakeFiles/NutritionDiaryCore_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
 CMakeFiles/NutritionDiaryCore_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Sql.so.6.4.2
+CMakeFiles/NutritionDiaryCore_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Network.so.6.4.2
 
 NutritionDiaryCore_autogen_timestamp_deps: CMakeFiles/NutritionDiaryCore_autogen_timestamp_deps
 NutritionDiaryCore_autogen_timestamp_deps: CMakeFiles/NutritionDiaryCore_autogen_timestamp_deps.dir/build.make

@@ -9,7 +9,7 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Debug)
 endif()
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Sql Test)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Sql Test Network)
 qt_standard_project_setup()
 
 # Ядро приложения (данные + хранилища) — собирается ОДИН раз.
@@ -22,13 +22,16 @@ add_library(NutritionDiaryCore STATIC
     core/dishmodel.cpp      core/dishmodel.h
     data/diarystorage.cpp   data/diarystorage.h
     data/diarydatabase.cpp  data/diarydatabase.h
+    network/networkmanager.h network/networkmanager.cpp
+    networkdiscovery.h networkdiscovery.cpp
+    data/dishes_catalog.json
 
 )
 target_include_directories(NutritionDiaryCore PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/core
     ${CMAKE_CURRENT_SOURCE_DIR}/data
 )
-target_link_libraries(NutritionDiaryCore PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Sql)
+target_link_libraries(NutritionDiaryCore PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Sql Qt6::Network )
 
 
 # Основное приложение

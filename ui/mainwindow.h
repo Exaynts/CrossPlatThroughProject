@@ -20,6 +20,8 @@ class FileControlWidget;
 class DiarySummaryWidget;
 class MealsContainerWidget;
 class DateSelectorWidget;
+class NetworkManager;
+class NetworkDiscovery;
 
 class MainWindow : public QMainWindow
 {
@@ -39,6 +41,11 @@ private slots:
     void onSettingsToggled();
     void onDailyTotalChanged(double total);
     void onNormStatusChanged(NutritionDiary::NormStatus status, double total);
+    void onLoadCatalogClicked();
+    void onDiscoverDevicesClicked();
+    void onCatalogLoaded(const QList<DishInfo> &dishes);
+    void onNetworkError(const QString &error);
+    void onDeviceFound(const QString &deviceId, const QHostAddress &address);
 
 private:
     void setupUi();
@@ -49,6 +56,8 @@ private:
     DiaryManager *m_diaryManager;
     NutritionDiary *m_currentDiary;
     QTimer *m_autoSaveTimer;
+    NetworkManager *m_networkManager;
+    NetworkDiscovery *m_networkDiscovery;
 
     QPointer<QWidget> m_settingsGroup;
     QPointer<QFormLayout> m_settingsForm;
@@ -59,6 +68,8 @@ private:
     QPointer<QPushButton> m_deleteBtn;
     QPointer<QPushButton> m_saveBtn;
     QPointer<QPushButton> m_settingsBtn;
+    QPointer<QPushButton> m_loadCatalogBtn;
+    QPointer<QPushButton> m_discoverBtn;
 
     QPointer<DiarySummaryWidget> m_summaryWidget;
     QPointer<MealsContainerWidget> m_mealsWidget;
@@ -66,8 +77,8 @@ private:
     QPointer<NormWidget> m_normWidget;
 
     QPointer<QPropertyAnimation> m_settingsAnimation;
-    QPointer<QVariantAnimation>  m_totalAnimation;
-    double m_displayedTotal = 0.0;
+    QPointer<QVariantAnimation> m_totalAnimation;
+    double m_displayedTotal;
 
     void onDateChanged(const QDate &date);
 };

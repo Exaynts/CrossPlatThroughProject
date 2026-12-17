@@ -3,3 +3,5 @@
 #include "TAC5DWH4SE/moc_dishmodel.cpp"
 #include "TAC5DWH4SE/moc_meal.cpp"
 #include "TAC5DWH4SE/moc_nutritiondiary.cpp"
+#include "5SSUPNRDSB/moc_networkmanager.cpp"
+#include "EWIEGA46WW/moc_networkdiscovery.cpp"
