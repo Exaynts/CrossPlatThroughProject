@@ -71,8 +71,13 @@ void TestDishModel::totalCalories_sumsCorrectly()
 void TestDishModel::signals_dataChanged_emitted()
 {
     DishModel m;
-    QSignalSpy spy(&m, &QAbstractItemModel::dataChanged);
+    QSignalSpy rowsInsertedSpy(&m, &QAbstractItemModel::rowsInserted);
+    QSignalSpy dataChangedSpy(&m, &QAbstractItemModel::dataChanged);
+
     m.addDish("X", 50);
-    // rowsInserted + dataChanged (зависит от реализации)
-    QVERIFY(spy.count() >= 1);
+
+    // addDish эмитит rowsInserted, а не dataChanged
+    QCOMPARE(rowsInsertedSpy.count(), 1);
+    // dataChanged не эмитится при добавлении новой строки
+    QCOMPARE(dataChangedSpy.count(), 0);
 }

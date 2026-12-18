@@ -68,8 +68,14 @@ Qt::ItemFlags DishModel::flags(const QModelIndex &index) const
 
 void DishModel::addDish(const QString &name, double calories)
 {
+    // Валидация: пустое имя или отрицательные калории — игнорируем
+    if (name.trimmed().isEmpty() || calories < 0) {
+        qDebug() << "[MODEL] Пропущено некорректное блюдо: name='" << name << "' calories=" << calories;
+        return;
+    }
+
     beginInsertRows(QModelIndex(), m_dishes.size(), m_dishes.size());
-    m_dishes.append({name, calories});
+    m_dishes.append({name.trimmed(), calories});
     endInsertRows();
     qDebug() << "[MODEL] Добавлено блюдо:" << name;
 }
