@@ -1,0 +1,60 @@
+@startuml er-diagram
+skinparam linetype ortho
+
+title ER-диаграмма схемы базы данных diary_history.db
+
+entity "profile" as profile {
+  * id : INTEGER <<PK>>
+  --
+  user_name : TEXT <<NOT NULL>>
+}
+
+entity "diary_day" as diary_day {
+  * id : INTEGER <<PK>>
+  --
+  date : TEXT <<UNIQUE, NOT NULL>>
+  min_norm : REAL <<DEFAULT 1500>>
+  max_norm : REAL <<DEFAULT 2500>>
+}
+
+entity "meal" as meal {
+  * id : INTEGER <<PK>>
+  --
+  day_id : INTEGER <<FK → diary_day>>
+  name : TEXT <<NOT NULL>>
+  sort_order : INTEGER <<DEFAULT 0>>
+}
+
+entity "dish" as dish {
+  * id : INTEGER <<PK>>
+  --
+  meal_id : INTEGER <<FK → meal>>
+  name : TEXT <<NOT NULL>>
+  calories : REAL <<DEFAULT 0>>
+}
+
+diary_day ||--o{ meal : "1 день содержит N приёмов\nON DELETE CASCADE"
+meal ||--o{ dish : "1 приём содержит N блюд\nON DELETE CASCADE"
+
+note right of profile
+  Единственная строка (id = 1).
+  Хранит имя пользователя.
+end note
+
+note right of diary_day
+  Одна запись на каждую дату.
+  Нормы калорий могут различаться
+  по дням.
+end note
+
+note right of meal
+  sort_order задаёт порядок
+  отображения (завтрак, обед, ужин...).
+end note
+
+note right of dish
+  Калории хранятся как REAL
+  для поддержки дробных значений.
+end note
+
+@enduml

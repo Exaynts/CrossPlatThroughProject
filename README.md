@@ -291,6 +291,46 @@ windeployqt ..\dist\windows\QtNutritionDiary.exe
 *   `Qt6::Network` — сетевые запросы (HTTP/UDP).
 *   `Qt6::Test` — фреймворк для юнит-тестов (только для сборки тестов).
 
+## Deploy — дистрибутив
+
+Цель — получить самодостаточную папку, которая запускается на машине **без установленного Qt**.
+
+### Linux
+
+```bash
+cd build
+linuxdeployqt QtNutritionDiary -appimage
+# либо вручную скопировать зависимости:
+ldd QtNutritionDiary | grep "=> /" | awk '{print $3}' | xargs -I{} cp {} ../dist/linux/
+```
+
+Результат в `dist/linux/`: исполняемый файл + `.so`-библиотеки Qt + плагины `platforms/`, `sqldrivers/`.
+
+### Windows
+
+```powershell
+cd build
+mkdir ..\dist\windows
+copy QtNutritionDiary.exe ..\dist\windows\
+windeployqt ..\dist\windows\QtNutritionDiary.exe
+```
+
+`windeployqt` автоматически копирует `Qt6Core.dll`, `Qt6Gui.dll`, `Qt6Widgets.dll`, `Qt6Sql.dll`, `Qt6Network.dll`, платформенный плагин `platforms/qwindows.dll` и драйвер БД `sqldrivers/qsqlite.dll`.
+
+### Проверка
+
+Приложение запускается из `dist/` двойным кликом в проводнике/файловом менеджере — без Qt в системе. Пути к БД и JSON задаются через `QStandardPaths::AppDataLocation`, поэтому запись идёт в разрешённую папку пользователя на обеих ОС (на Windows это `AppData\Roaming\...`, а не `System32`).
+
+### Скриншоты
+
+**Скриншот 10: Содержимое dist/windows**
+![dist windows](images/img10.png)
+В папке — `.exe`, DLL Qt, подпапки `platforms/` и `sqldrivers/` — всё, что нужно для запуска без Qt.
+
+**Скриншот 11: Содержимое dist/linux**
+![dist linux](images/img11.png)
+Исполняемый файл и собранные библиотеки/плагины для Linux.
+
 ### Сопутствующие библиотеки
 *   **SQLite 3** — движок базы данных. Используется через встроенный плагин Qt `qsqlite`; отдельная установка SQLite на машину пользователя **не требуется**.
 *   **OpenSSL** — требуется только если загрузка справочника блюд происходит по протоколу **HTTPS**. На Linux обычно устанавливается через пакетный менеджер (`libssl-dev`), на Windows поставляется вместе с установщиком Qt (компонент *OpenSSL*). Для HTTP-запросов OpenSSL не нужен.
@@ -299,6 +339,7 @@ windeployqt ..\dist\windows\QtNutritionDiary.exe
 Приложение кроссплатформенное и не содержит платформенно-зависимого кода (`#ifdef`). Поддерживаются:
 *   **Linux** (Ubuntu 22.04 и выше, Debian).
 *   **Windows** (10, 11; x86_64).
+
 ## Руководство пользователя
 Краткое описание (3-5 пунктов) + ссылка на полный документ:
 > Полное руководство пользователя: [docs/user-guide.md](docs/user-guide.md)

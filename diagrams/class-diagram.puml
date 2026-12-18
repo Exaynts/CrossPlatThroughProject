@@ -1,0 +1,179 @@
+@startuml class-diagram
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+title UML-диаграмма классов QtNutritionDiary
+
+' ═══════════════════════════════════════════════════════════
+' ЯДРО: БИЗНЕС-ЛОГИКА
+' ═══════════════════════════════════════════════════════════
+
+class MainWindow {
+  -DiaryManager *m_diaryManager
+  -NutritionDiary *m_currentDiary
+  -NetworkManager *m_networkManager
+  -NetworkDiscovery *m_networkDiscovery
+  -QTimer *m_autoSaveTimer
+  +setupUi()
+  +onAddMealClicked()
+  +onSaveClicked()
+  +onDateChanged(QDate)
+  +onDailyTotalChanged(double)
+  +animateSettingsPanel()
+}
+
+class DiaryManager {
+  -QMap<QDate, NutritionDiary*> m_diaries
+  -QString m_userName
+  +getDiary(QDate) : NutritionDiary*
+  +datesWithRecords() : QList<QDate>
+  +hasRecords(QDate) : bool
+  +userName() : QString
+  +setUserName(QString)
+}
+
+class NutritionDiary {
+  -QList<Meal*> m_meals
+  -double m_minNorm
+  -double m_maxNorm
+  +dailyTotal() : double
+  +normStatus() : NormStatus
+  +addMeal(QString) : Meal*
+  +removeMeal(Meal*)
+  +resetDay()
+  +setMinNorm(double)
+  +setMaxNorm(double)
+}
+
+class Meal {
+  -QString m_name
+  -DishModel *m_model
+  +name() : QString
+  +totalCalories() : double
+  +model() : DishModel*
+  +addDish(QString, double)
+  +removeDish(int)
+  +clear()
+}
+
+class DishModel {
+  -QList<Dish> m_dishes
+  +rowCount() : int
+  +data(QModelIndex, int) : QVariant
+  +setData(QModelIndex, QVariant, int) : bool
+  +addDish(QString, double)
+  +removeDish(int)
+  +totalCalories() : double
+}
+
+struct Dish {
+  QString name
+  double calories
+}
+
+' ═══════════════════════════════════════════════════════════
+' ХРАНИЛИЩА
+' ═══════════════════════════════════════════════════════════
+
+class DiaryStorage {
+  {static} +save(DiaryManager, QString) : bool
+  {static} +load(DiaryManager, QString) : bool
+  {static} +defaultFilePath() : QString
+}
+
+class DiaryDatabase {
+  {static} +save(DiaryManager, QString) : bool
+  {static} +load(DiaryManager, QString) : bool
+  {static} +migrateFromJsonIfEmpty(DiaryManager) : bool
+}
+
+' ═══════════════════════════════════════════════════════════
+' СЕТЬ
+' ═══════════════════════════════════════════════════════════
+
+class NetworkManager {
+  -QNetworkAccessManager *m_networkManager
+  +loadDishesCatalog(QString)
+  ~catalogLoaded(QList<DishInfo>)
+  ~loadError(QString)
+}
+
+class NetworkDiscovery {
+  -QUdpSocket *m_socket
+  +discoverDevices()
+  ~deviceFound(QString, QHostAddress)
+}
+
+struct DishInfo {
+  QString name
+  double calories
+}
+
+' ═══════════════════════════════════════════════════════════
+' UI-ВИДЖЕТЫ
+' ═══════════════════════════════════════════════════════════
+
+class MealsContainerWidget {
+  -NutritionDiary *m_diary
+  -QList<MealWidget*> m_mealWidgets
+  +setDiary(NutritionDiary*)
+  +onMealAdded(Meal*)
+  +onMealRemoved(Meal*)
+}
+
+class MealWidget {
+  -Meal *m_meal
+  -QListView *m_view
+  -DishDelegate *m_delegate
+  +onAddDish()
+  +onRemoveDish()
+  +onDeleteMealClicked()
+}
+
+class DishDelegate {
+  +createEditor() : QWidget*
+  +setEditorData(QWidget*, QModelIndex)
+  +setModelData(QWidget*, QAbstractItemModel*, QModelIndex)
+  +paint(QPainter*, QStyleOptionViewItem, QModelIndex)
+}
+
+class DateSelectorWidget {
+  +setDate(QDate)
+  +setHighlightedDates(QList<QDate>)
+  ~dateChanged(QDate)
+}
+
+class NormWidget {
+  ~minNormChanged(double)
+  ~maxNormChanged(double)
+}
+
+class DiarySummaryWidget {
+  +updateTotal(double)
+  +updateStatus(NormStatus, double, double, double)
+}
+
+' ═══════════════════════════════════════════════════════════
+' СВЯЗИ
+' ═══════════════════════════════════════════════════════════
+
+MainWindow *-- DiaryManager : владеет
+MainWindow --> DiaryStorage : использует (JSON)
+MainWindow --> DiaryDatabase : использует (SQLite)
+MainWindow --> NetworkManager : использует (HTTP)
+MainWindow --> NetworkDiscovery : использует (UDP)
+
+DiaryManager o-- NutritionDiary : агрегирует по дате
+NutritionDiary o-- Meal : агрегирует приёмы пищи
+Meal *-- DishModel : владеет моделью
+DishModel --> Dish : хранит
+
+MealsContainerWidget --> MealWidget : создаёт N штук
+MealWidget --> Meal : отображает
+MealWidget --> DishDelegate : устанавливает в QListView
+QListView --> DishModel : отображает
+
+NetworkManager --> DishInfo : парсит из JSON
+NetworkDiscovery --> QHostAddress : адрес устройства
+
+@enduml
