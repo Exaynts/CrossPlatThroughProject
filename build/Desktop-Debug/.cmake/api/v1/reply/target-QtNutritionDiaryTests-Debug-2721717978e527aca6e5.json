@@ -76,7 +76,7 @@
 			{
 				"command" : 4,
 				"file" : 2,
-				"line" : 34,
+				"line" : 33,
 				"parent" : 6
 			},
 			{
@@ -222,6 +222,10 @@
 				{
 					"backtrace" : 5,
 					"path" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network"
 				},
 				{
 					"backtrace" : 22,

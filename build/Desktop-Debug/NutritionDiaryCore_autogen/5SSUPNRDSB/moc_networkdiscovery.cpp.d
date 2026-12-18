@@ -1,4 +1,4 @@
-/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/NutritionDiaryCore_autogen/EWIEGA46WW/moc_networkdiscovery.cpp: /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/networkdiscovery.h \
+/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/NutritionDiaryCore_autogen/5SSUPNRDSB/moc_networkdiscovery.cpp: /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkdiscovery.h \
   /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/NutritionDiaryCore_autogen/moc_predefs.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \

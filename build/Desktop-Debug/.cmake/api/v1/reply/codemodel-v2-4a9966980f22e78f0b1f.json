@@ -11,7 +11,7 @@
 						1
 					],
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Debug-ade94b678a389ae7d7d0.json",
+					"jsonFile" : "directory-.-Debug-aa0a6a5e2b56d0c959b6.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.16"
@@ -75,7 +75,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "NutritionDiaryCore::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-NutritionDiaryCore-Debug-73d2ec20826000c98c8c.json",
+					"jsonFile" : "target-NutritionDiaryCore-Debug-b93133c889221c9ee929.json",
 					"name" : "NutritionDiaryCore",
 					"projectIndex" : 0
 				},
@@ -96,14 +96,14 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "QtNutritionDiary::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-QtNutritionDiary-Debug-a0c86adba5c74294bc45.json",
+					"jsonFile" : "target-QtNutritionDiary-Debug-d05dc55446196a146d70.json",
 					"name" : "QtNutritionDiary",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 1,
 					"id" : "QtNutritionDiaryTests::@a44f0ac069e85531cdee",
-					"jsonFile" : "target-QtNutritionDiaryTests-Debug-bf0246329f46c56f66de.json",
+					"jsonFile" : "target-QtNutritionDiaryTests-Debug-2721717978e527aca6e5.json",
 					"name" : "QtNutritionDiaryTests",
 					"projectIndex" : 0
 				},

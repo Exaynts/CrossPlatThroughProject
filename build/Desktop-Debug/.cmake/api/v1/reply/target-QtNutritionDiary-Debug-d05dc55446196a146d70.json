@@ -44,7 +44,7 @@
 			{
 				"command" : 3,
 				"file" : 1,
-				"line" : 38,
+				"line" : 36,
 				"parent" : 0
 			},
 			{
@@ -68,19 +68,19 @@
 			{
 				"command" : 4,
 				"file" : 1,
-				"line" : 63,
+				"line" : 61,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 60,
+				"line" : 58,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 34,
+				"line" : 33,
 				"parent" : 0
 			},
 			{
@@ -166,7 +166,7 @@
 			{
 				"command" : 12,
 				"file" : 1,
-				"line" : 59,
+				"line" : 57,
 				"parent" : 0
 			}
 		]
@@ -228,6 +228,10 @@
 				{
 					"backtrace" : 6,
 					"path" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data"
+				},
+				{
+					"backtrace" : 6,
+					"path" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network"
 				},
 				{
 					"backtrace" : 22,
