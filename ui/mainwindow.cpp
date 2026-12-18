@@ -6,7 +6,6 @@
 #include "diarydatabase.h"
 #include "diarymanager.h"
 #include "dateselectorwidget.h"
-#include "networkmanager.h"
 #include "networkdiscovery.h"
 
 #include <QDebug>

@@ -18,8 +18,8 @@ NetworkDiscovery::NetworkDiscovery(QObject *parent)
 void NetworkDiscovery::discoverDevices()
 {
     // Отправляем broadcast-запрос
-    QByteArray datagram = "NutritionDiary:discover";
-    qint64 sent = m_socket->writeDatagram(datagram, QHostAddress::Broadcast, kPort);
+    const QByteArray datagram = "NutritionDiary:discover";
+    const qint64 sent = m_socket->writeDatagram(datagram, QHostAddress::Broadcast, kPort);
 
     if (sent > 0) {
         qDebug() << "[NETWORK] Broadcast отправлен";
@@ -37,7 +37,7 @@ void NetworkDiscovery::onReadyRead()
 
         // Парсим ответ: "NutritionDiary:device:<deviceId>"
         if (data.startsWith("NutritionDiary:device:")) {
-            QString deviceId = QString::fromUtf8(data).mid(22); // после "NutritionDiary:device:"
+            QString deviceId = QString::fromUtf8(data).mid(22);
             qDebug() << "[NETWORK] Найдено устройство:" << deviceId << "по адресу" << sender.toString();
             emit deviceFound(deviceId, sender);
         }

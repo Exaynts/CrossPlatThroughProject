@@ -193,57 +193,7 @@
 	"CMAKE_SOURCE_DIR" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject",
 	"DEP_FILE" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/NutritionDiaryCore_autogen/deps",
 	"DEP_FILE_RULE_NAME" : "NutritionDiaryCore_autogen/timestamp",
-	"HEADERS" : 
-	[
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/diarymanager.h",
-			"MU",
-			"TAC5DWH4SE/moc_diarymanager.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/dishmodel.h",
-			"MU",
-			"TAC5DWH4SE/moc_dishmodel.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/meal.h",
-			"MU",
-			"TAC5DWH4SE/moc_meal.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/nutritiondiary.h",
-			"MU",
-			"TAC5DWH4SE/moc_nutritiondiary.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.h",
-			"MU",
-			"QYFM2Z2WYQ/moc_diarydatabase.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.h",
-			"MU",
-			"QYFM2Z2WYQ/moc_diarystorage.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkmanager.h",
-			"MU",
-			"5SSUPNRDSB/moc_networkmanager.cpp",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/networkdiscovery.h",
-			"MU",
-			"EWIEGA46WW/moc_networkdiscovery.cpp",
-			null
-		]
-	],
+	"HEADERS" : [],
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
 	"INCLUDE_DIR" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/NutritionDiaryCore_autogen/include",
 	"MOC_COMPILATION_FILE" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/NutritionDiaryCore_autogen/mocs_compilation.cpp",
@@ -266,6 +216,7 @@
 	[
 		"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core",
 		"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data",
+		"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network",
 		"/usr/include/x86_64-linux-gnu/qt6/QtCore",
 		"/usr/include/x86_64-linux-gnu/qt6",
 		"/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++",
@@ -311,49 +262,7 @@
 	"QT_VERSION_MAJOR" : 6,
 	"QT_VERSION_MINOR" : 4,
 	"SETTINGS_FILE" : "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles/NutritionDiaryCore_autogen.dir/AutogenUsed.txt",
-	"SOURCES" : 
-	[
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/diarymanager.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/dishmodel.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/meal.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/nutritiondiary.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkmanager.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/networkdiscovery.cpp",
-			"MU",
-			null
-		]
-	],
+	"SOURCES" : [],
 	"UIC_OPTIONS" : [],
 	"UIC_SEARCH_PATHS" : [],
 	"UIC_SKIP" : [],

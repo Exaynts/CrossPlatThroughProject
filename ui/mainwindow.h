@@ -6,8 +6,10 @@
 #include <QTimer>
 #include <QPropertyAnimation>
 #include <QVariantAnimation>
+#include <QHostAddress>
 #include "nutritiondiary.h"
 #include "diarymanager.h"
+#include "networkmanager.h"
 
 class QVBoxLayout;
 class QHBoxLayout;
@@ -20,7 +22,6 @@ class FileControlWidget;
 class DiarySummaryWidget;
 class MealsContainerWidget;
 class DateSelectorWidget;
-class NetworkManager;
 class NetworkDiscovery;
 
 class MainWindow : public QMainWindow

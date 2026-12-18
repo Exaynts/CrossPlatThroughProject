@@ -14,8 +14,11 @@ NetworkManager::NetworkManager(QObject *parent)
 
 void NetworkManager::loadDishesCatalog(const QString &url)
 {
-    QNetworkRequest request(QUrl(url));
-    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    // FIX: uniform initialization вместо QNetworkRequest request(QUrl(url))
+    // чтобы избежать most vexing parse
+    const QUrl qurl(url);
+    QNetworkRequest request(qurl);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, true);
 
     QNetworkReply *reply = m_networkManager->get(request);
@@ -49,7 +52,7 @@ void NetworkManager::onReplyFinished()
             qDebug() << "[NETWORK] Загружено блюд:" << dishes.size();
             emit catalogLoaded(dishes);
         } else {
-            emit loadError("Неверный формат JSON");
+            emit loadError(QStringLiteral("Неверный формат JSON"));
         }
     } else {
         emit loadError(reply->errorString());

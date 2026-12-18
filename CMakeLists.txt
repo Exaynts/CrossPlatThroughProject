@@ -22,17 +22,15 @@ add_library(NutritionDiaryCore STATIC
     core/dishmodel.cpp      core/dishmodel.h
     data/diarystorage.cpp   data/diarystorage.h
     data/diarydatabase.cpp  data/diarydatabase.h
-    network/networkmanager.h network/networkmanager.cpp
-    networkdiscovery.h networkdiscovery.cpp
-    data/dishes_catalog.json
-
+    network/networkmanager.cpp   network/networkmanager.h
+    network/networkdiscovery.cpp network/networkdiscovery.h
 )
 target_include_directories(NutritionDiaryCore PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/core
     ${CMAKE_CURRENT_SOURCE_DIR}/data
+    ${CMAKE_CURRENT_SOURCE_DIR}/network
 )
-target_link_libraries(NutritionDiaryCore PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Sql Qt6::Network )
-
+target_link_libraries(NutritionDiaryCore PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Sql Qt6::Network)
 
 # Основное приложение
 qt_add_executable(QtNutritionDiary

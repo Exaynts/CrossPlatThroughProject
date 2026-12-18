@@ -8,16 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "" "NutritionDiaryCore_autogen/timestamp" "custom" "NutritionDiaryCore_autogen/deps"
   "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/NutritionDiaryCore_autogen/mocs_compilation.cpp" "CMakeFiles/NutritionDiaryCore.dir/NutritionDiaryCore_autogen/mocs_compilation.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/NutritionDiaryCore_autogen/mocs_compilation.cpp.o.d"
-  "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/diarymanager.cpp" "CMakeFiles/NutritionDiaryCore.dir/core/diarymanager.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/core/diarymanager.cpp.o.d"
-  "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/dishmodel.cpp" "CMakeFiles/NutritionDiaryCore.dir/core/dishmodel.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/core/dishmodel.cpp.o.d"
-  "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/meal.cpp" "CMakeFiles/NutritionDiaryCore.dir/core/meal.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/core/meal.cpp.o.d"
-  "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/nutritiondiary.cpp" "CMakeFiles/NutritionDiaryCore.dir/core/nutritiondiary.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/core/nutritiondiary.cpp.o.d"
-  "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.cpp" "CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o.d"
-  "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.cpp" "CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o.d"
-  "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkmanager.cpp" "CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o.d"
-  "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/networkdiscovery.cpp" "CMakeFiles/NutritionDiaryCore.dir/networkdiscovery.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/networkdiscovery.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.
