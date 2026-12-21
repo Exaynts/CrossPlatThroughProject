@@ -20,8 +20,11 @@ add_library(NutritionDiaryCore STATIC
     core/meal.cpp           core/meal.h
     core/nutritiondiary.cpp core/nutritiondiary.h
     core/dishmodel.cpp      core/dishmodel.h
+    core/logger.h           core/logger.cpp
+
     data/diarystorage.cpp   data/diarystorage.h
     data/diarydatabase.cpp  data/diarydatabase.h
+
     network/networkmanager.cpp   network/networkmanager.h
     network/networkdiscovery.cpp network/networkdiscovery.h
 )
@@ -37,6 +40,7 @@ qt_add_executable(QtNutritionDiary
     main.cpp
     calculator.cpp
     calculator.h
+
     ui/mainwindow.cpp
     ui/mainwindow.h
     ui/widgets/mealwidget.cpp

@@ -8,6 +8,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/NutritionDiaryCore.dir/core/diarymanager.cpp.o.d"
   "CMakeFiles/NutritionDiaryCore.dir/core/dishmodel.cpp.o"
   "CMakeFiles/NutritionDiaryCore.dir/core/dishmodel.cpp.o.d"
+  "CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.o"
+  "CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.o.d"
   "CMakeFiles/NutritionDiaryCore.dir/core/meal.cpp.o"
   "CMakeFiles/NutritionDiaryCore.dir/core/meal.cpp.o.d"
   "CMakeFiles/NutritionDiaryCore.dir/core/nutritiondiary.cpp.o"

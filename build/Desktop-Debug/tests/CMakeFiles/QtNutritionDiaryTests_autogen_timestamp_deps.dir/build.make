@@ -67,9 +67,9 @@ include tests/CMakeFiles/QtNutritionDiaryTests_autogen_timestamp_deps.dir/compil
 include tests/CMakeFiles/QtNutritionDiaryTests_autogen_timestamp_deps.dir/progress.make
 
 tests/CMakeFiles/QtNutritionDiaryTests_autogen_timestamp_deps: libNutritionDiaryCore.a
-tests/CMakeFiles/QtNutritionDiaryTests_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
 tests/CMakeFiles/QtNutritionDiaryTests_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
 tests/CMakeFiles/QtNutritionDiaryTests_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
+tests/CMakeFiles/QtNutritionDiaryTests_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
 tests/CMakeFiles/QtNutritionDiaryTests_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2
 
 QtNutritionDiaryTests_autogen_timestamp_deps: tests/CMakeFiles/QtNutritionDiaryTests_autogen_timestamp_deps

@@ -146,10 +146,24 @@ CMakeFiles/NutritionDiaryCore.dir/core/dishmodel.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/NutritionDiaryCore.dir/core/dishmodel.cpp.s"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/dishmodel.cpp -o CMakeFiles/NutritionDiaryCore.dir/core/dishmodel.cpp.s
 
+CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.o: CMakeFiles/NutritionDiaryCore.dir/flags.make
+CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.o: /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/logger.cpp
+CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.o: CMakeFiles/NutritionDiaryCore.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.o -MF CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.o.d -o CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.o -c /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/logger.cpp
+
+CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/logger.cpp > CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.i
+
+CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/logger.cpp -o CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.s
+
 CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o: CMakeFiles/NutritionDiaryCore.dir/flags.make
 CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o: /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.cpp
 CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o: CMakeFiles/NutritionDiaryCore.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o -MF CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o.d -o CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o -c /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.cpp
 
 CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.i: cmake_force
@@ -163,7 +177,7 @@ CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.s: cmake_force
 CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o: CMakeFiles/NutritionDiaryCore.dir/flags.make
 CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o: /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.cpp
 CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o: CMakeFiles/NutritionDiaryCore.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o -MF CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o.d -o CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o -c /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.cpp
 
 CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.i: cmake_force
@@ -177,7 +191,7 @@ CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.s: cmake_force
 CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o: CMakeFiles/NutritionDiaryCore.dir/flags.make
 CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o: /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkmanager.cpp
 CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o: CMakeFiles/NutritionDiaryCore.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o -MF CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o.d -o CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o -c /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkmanager.cpp
 
 CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.i: cmake_force
@@ -191,7 +205,7 @@ CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.s: cmake_force
 CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o: CMakeFiles/NutritionDiaryCore.dir/flags.make
 CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o: /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkdiscovery.cpp
 CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o: CMakeFiles/NutritionDiaryCore.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o -MF CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o.d -o CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o -c /home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkdiscovery.cpp
 
 CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.i: cmake_force
@@ -209,6 +223,7 @@ NutritionDiaryCore_OBJECTS = \
 "CMakeFiles/NutritionDiaryCore.dir/core/meal.cpp.o" \
 "CMakeFiles/NutritionDiaryCore.dir/core/nutritiondiary.cpp.o" \
 "CMakeFiles/NutritionDiaryCore.dir/core/dishmodel.cpp.o" \
+"CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.o" \
 "CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o" \
 "CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o" \
 "CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o" \
@@ -222,13 +237,14 @@ libNutritionDiaryCore.a: CMakeFiles/NutritionDiaryCore.dir/core/diarymanager.cpp
 libNutritionDiaryCore.a: CMakeFiles/NutritionDiaryCore.dir/core/meal.cpp.o
 libNutritionDiaryCore.a: CMakeFiles/NutritionDiaryCore.dir/core/nutritiondiary.cpp.o
 libNutritionDiaryCore.a: CMakeFiles/NutritionDiaryCore.dir/core/dishmodel.cpp.o
+libNutritionDiaryCore.a: CMakeFiles/NutritionDiaryCore.dir/core/logger.cpp.o
 libNutritionDiaryCore.a: CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o
 libNutritionDiaryCore.a: CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o
 libNutritionDiaryCore.a: CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o
 libNutritionDiaryCore.a: CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o
 libNutritionDiaryCore.a: CMakeFiles/NutritionDiaryCore.dir/build.make
 libNutritionDiaryCore.a: CMakeFiles/NutritionDiaryCore.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX static library libNutritionDiaryCore.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/build/Desktop-Debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Linking CXX static library libNutritionDiaryCore.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/NutritionDiaryCore.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/NutritionDiaryCore.dir/link.txt --verbose=$(VERBOSE)
 
