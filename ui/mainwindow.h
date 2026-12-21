@@ -11,6 +11,15 @@
 #include "diarymanager.h"
 #include "networkmanager.h"
 
+#include <QMenuBar>
+#include <QStatusBar>
+#include <QShortcut>
+#include <QAction>
+#include <QLabel>
+#include <QMessageBox>
+#include <QStandardPaths>
+#include <QTime>
+
 class QVBoxLayout;
 class QHBoxLayout;
 class QFormLayout;
@@ -47,12 +56,33 @@ private slots:
     void onCatalogLoaded(const QList<DishInfo> &dishes);
     void onNetworkError(const QString &error);
     void onDeviceFound(const QString &deviceId, const QHostAddress &address);
+    void onClearDayClicked();
+    void onAboutClicked();
 
 private:
     void setupUi();
+    void setupMenuBar();
+    void setupStatusBar();
+
     void animateSettingsPanel();
     void animateSaveButton();
     void animateDateTransition();
+
+    // Меню и действия
+    QMenuBar *m_menuBar;
+    QAction *m_saveAction;
+    QAction *m_addMealAction;
+    QAction *m_deleteMealAction;
+    QAction *m_clearDayAction;
+    QAction *m_settingsAction;
+    QAction *m_loadCatalogAction;
+    QAction *m_discoverAction;
+
+    // Статус-бар
+    QStatusBar *m_statusBar;
+    QLabel *m_dateLabel;
+    QLabel *m_totalLabel;
+    QLabel *m_saveStatusLabel;
 
     DiaryManager *m_diaryManager;
     NutritionDiary *m_currentDiary;

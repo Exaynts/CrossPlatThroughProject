@@ -29,6 +29,7 @@
 #include <QVariantAnimation>
 #include <QGraphicsOpacityEffect>
 #include <QHostAddress>
+#include <QStandardPaths>
 
 #define USE_SQLITE 1
 
@@ -41,6 +42,18 @@ MainWindow::MainWindow(QWidget *parent)
     , m_displayedTotal(0.0)
     , m_networkManager(new NetworkManager(this))
     , m_networkDiscovery(new NetworkDiscovery(this))
+    , m_menuBar(nullptr)
+    , m_saveAction(nullptr)
+    , m_addMealAction(nullptr)
+    , m_deleteMealAction(nullptr)
+    , m_clearDayAction(nullptr)
+    , m_settingsAction(nullptr)
+    , m_loadCatalogAction(nullptr)
+    , m_discoverAction(nullptr)
+    , m_statusBar(nullptr)
+    , m_dateLabel(nullptr)
+    , m_totalLabel(nullptr)
+    , m_saveStatusLabel(nullptr)
 {
 #if USE_SQLITE
     DiaryDatabase::migrateFromJsonIfEmpty(*m_diaryManager);
@@ -54,8 +67,9 @@ MainWindow::MainWindow(QWidget *parent)
     m_currentDiary = m_diaryManager->getDiary(QDate::currentDate());
 
     setupUi();
+    setupMenuBar();      // ← обязательно
+    setupStatusBar();    // ← обязательно
 
-    // Подключение сетевых сигналов
     connect(m_networkManager, &NetworkManager::catalogLoaded, this, &MainWindow::onCatalogLoaded);
     connect(m_networkManager, &NetworkManager::loadError, this, &MainWindow::onNetworkError);
     connect(m_networkDiscovery, &NetworkDiscovery::deviceFound, this, &MainWindow::onDeviceFound);
@@ -72,10 +86,14 @@ MainWindow::MainWindow(QWidget *parent)
 #if USE_SQLITE
         if (DiaryDatabase::save(*m_diaryManager)) {
             qDebug() << "[AUTO-SAVE] SQLite" << QTime::currentTime().toString("hh:mm:ss");
+            if (m_saveStatusLabel)
+                m_saveStatusLabel->setText(tr("Сохранено в ") + QTime::currentTime().toString("HH:mm"));
         }
 #else
         if (DiaryStorage::save(*m_diaryManager)) {
             qDebug() << "[AUTO-SAVE] JSON" << QTime::currentTime().toString("hh:mm:ss");
+            if (m_saveStatusLabel)
+                m_saveStatusLabel->setText(tr("Сохранено в ") + QTime::currentTime().toString("HH:mm"));
         }
 #endif
     });
@@ -241,18 +259,38 @@ void MainWindow::onSaveClicked()
 #if USE_SQLITE
     if (DiaryDatabase::save(*m_diaryManager)) {
         animateSaveButton();
-        QMessageBox::information(this, "Успех",
-                                 "История сохранена в SQLite: " + QFileInfo(DiaryDatabase::defaultFilePath()).fileName());
+
+        if (m_saveStatusLabel) {
+            m_saveStatusLabel->setText(tr("Сохранено в ") + QTime::currentTime().toString("HH:mm"));
+        }
+
+        if (m_statusBar) {
+            m_statusBar->showMessage(tr("Данные сохранены в SQLite"), 3000);
+        }
+
+        qDebug() << "[SAVE] Данные сохранены в SQLite в" << QTime::currentTime().toString("hh:mm:ss");
     } else {
-        QMessageBox::warning(this, "Ошибка", "Не удалось сохранить данные в SQLite.");
+        QMessageBox::warning(this, tr("Ошибка сохранения"),
+                             tr("Не удалось сохранить данные в SQLite.\n\nПроверьте права доступа к папке:\n%1")
+                                 .arg(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)));
     }
 #else
     if (DiaryStorage::save(*m_diaryManager)) {
         animateSaveButton();
-        QMessageBox::information(this, "Успех",
-                                 "История сохранена в JSON: " + QFileInfo(DiaryStorage::defaultFilePath()).fileName());
+
+        if (m_saveStatusLabel) {
+            m_saveStatusLabel->setText(tr("Сохранено в ") + QTime::currentTime().toString("HH:mm"));
+        }
+
+        if (m_statusBar) {
+            m_statusBar->showMessage(tr("Данные сохранены в JSON"), 3000);
+        }
+
+        qDebug() << "[SAVE] Данные сохранены в JSON в" << QTime::currentTime().toString("hh:mm:ss");
     } else {
-        QMessageBox::warning(this, "Ошибка", "Не удалось сохранить данные в JSON.");
+        QMessageBox::warning(this, tr("Ошибка сохранения"),
+                             tr("Не удалось сохранить данные в JSON.\n\nПроверьте права доступа к папке:\n%1")
+                                 .arg(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)));
     }
 #endif
 }
@@ -280,6 +318,20 @@ void MainWindow::onDailyTotalChanged(double total)
     m_totalAnimation->setStartValue(m_displayedTotal);
     m_totalAnimation->setEndValue(total);
     m_totalAnimation->start();
+
+    // Обновляем статус-бар
+    if (m_totalLabel) {
+        QString statusText = tr("Всего: %1 ккал").arg(total, 0, 'f', 1);
+        if (m_currentDiary) {
+            if (total < m_currentDiary->minNorm())
+                statusText += tr(" (недобор)");
+            else if (total > m_currentDiary->maxNorm())
+                statusText += tr(" (перебор)");
+            else
+                statusText += tr(" (норма)");
+        }
+        m_totalLabel->setText(statusText);
+    }
 }
 
 void MainWindow::onNormStatusChanged(NutritionDiary::NormStatus status, double total)
@@ -337,6 +389,11 @@ void MainWindow::onDateChanged(const QDate &date)
     m_dateSelector->setHighlightedDates(m_diaryManager->datesWithRecords());
 
     animateDateTransition();
+
+    // Обновляем статус-бар
+    if (m_dateLabel) {
+        m_dateLabel->setText(tr("Дата: ") + date.toString("dd.MM.yyyy"));
+    }
 }
 
 void MainWindow::animateSettingsPanel()
@@ -452,3 +509,124 @@ void MainWindow::onDeviceFound(const QString &deviceId, const QHostAddress &addr
                              QString("ID: %1\nАдрес: %2").arg(deviceId).arg(address.toString()));
     qDebug() << "[NETWORK] Устройство:" << deviceId << "по адресу" << address.toString();
 }
+
+void MainWindow::setupMenuBar()
+{
+    m_menuBar = menuBar();
+
+    // ═══════════════════════════════════════════════════════════════
+    // ФАЙЛ
+    // ═══════════════════════════════════════════════════════════════
+    QMenu *fileMenu = m_menuBar->addMenu(tr("Файл"));
+
+    m_saveAction = fileMenu->addAction(tr("Сохранить"), this, &MainWindow::onSaveClicked);
+    m_saveAction->setShortcut(QKeySequence::Save);
+    m_saveAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_saveAction->setToolTip(tr("Сохранить данные в базу (Ctrl+S)"));
+
+    fileMenu->addSeparator();
+
+    QAction *quitAction = fileMenu->addAction(tr("Выход"), this, &QWidget::close);
+    quitAction->setShortcut(QKeySequence::Quit);
+    quitAction->setShortcutContext(Qt::ApplicationShortcut);
+
+    // ═══════════════════════════════════════════════════════════════
+    // ПРАВКА
+    // ═══════════════════════════════════════════════════════════════
+    QMenu *editMenu = m_menuBar->addMenu(tr("Правка"));
+
+    m_addMealAction = editMenu->addAction(tr("Добавить приём пищи"), this, &MainWindow::onAddMealClicked);
+    m_addMealAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+N")));
+    m_addMealAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_addMealAction->setToolTip(tr("Создать новый приём пищи (Ctrl+N)"));
+
+    m_deleteMealAction = editMenu->addAction(tr("Удалить приём пищи"), this, &MainWindow::onDeleteClicked);
+    m_deleteMealAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+D")));
+    m_deleteMealAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_deleteMealAction->setToolTip(tr("Удалить выбранный приём пищи (Ctrl+D)"));
+
+    editMenu->addSeparator();
+
+    m_clearDayAction = editMenu->addAction(tr("Очистить день"), this, &MainWindow::onClearDayClicked);
+    m_clearDayAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+Del")));
+    m_clearDayAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_clearDayAction->setToolTip(tr("Удалить все блюда за текущий день (Ctrl+Shift+Del)"));
+
+    // ═══════════════════════════════════════════════════════════════
+    // ВИД
+    // ═══════════════════════════════════════════════════════════════
+    QMenu *viewMenu = m_menuBar->addMenu(tr("Вид"));
+
+    m_settingsAction = viewMenu->addAction(tr("Панель настроек"), this, &MainWindow::onSettingsToggled);
+    m_settingsAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+,")));
+    m_settingsAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_settingsAction->setCheckable(true);
+    m_settingsAction->setToolTip(tr("Показать/скрыть панель настроек (Ctrl+,)"));
+
+    viewMenu->addSeparator();
+
+    m_loadCatalogAction = viewMenu->addAction(tr("Загрузить справочник блюд"), this, &MainWindow::onLoadCatalogClicked);
+    m_loadCatalogAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+L")));
+    m_loadCatalogAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_loadCatalogAction->setToolTip(tr("Загрузить справочник популярных блюд по HTTP (Ctrl+L)"));
+
+    m_discoverAction = viewMenu->addAction(tr("Найти устройства в сети"), this, &MainWindow::onDiscoverDevicesClicked);
+    m_discoverAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+U")));
+    m_discoverAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_discoverAction->setToolTip(tr("Отправить UDP-broadcast для поиска устройств (Ctrl+U)"));
+
+    // ═══════════════════════════════════════════════════════════════
+    // СПРАВКА
+    // ═══════════════════════════════════════════════════════════════
+    QMenu *helpMenu = m_menuBar->addMenu(tr("Справка"));
+    QAction *aboutAction = helpMenu->addAction(tr("О программе"), this, &MainWindow::onAboutClicked);
+    Q_UNUSED(aboutAction);
+}
+
+void MainWindow::setupStatusBar()
+{
+    m_statusBar = statusBar();
+    m_statusBar->showMessage(tr("Готово"));
+
+    // Левая секция: дата
+    m_dateLabel = new QLabel(this);
+    m_dateLabel->setText(tr("Дата: ") + QDate::currentDate().toString("dd.MM.yyyy"));
+    m_statusBar->addPermanentWidget(m_dateLabel, 1);
+
+    // Центральная секция: калорийность
+    m_totalLabel = new QLabel(this);
+    m_totalLabel->setText(tr("Всего: 0 ккал"));
+    m_statusBar->addPermanentWidget(m_totalLabel, 2);
+
+    // Правая секция: статус сохранения
+    m_saveStatusLabel = new QLabel(this);
+    m_saveStatusLabel->setText(tr("Не сохранено"));
+    m_statusBar->addPermanentWidget(m_saveStatusLabel, 1);
+}
+
+void MainWindow::onClearDayClicked()
+{
+    if (!m_currentDiary) return;
+
+    auto answer = QMessageBox::question(this, tr("Очистка дня"),
+                                        tr("Удалить все блюда и приёмы пищи за %1?").arg(
+                                            QDate::currentDate().toString("dd.MM.yyyy")),
+                                        QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+
+    if (answer == QMessageBox::Yes) {
+        m_currentDiary->resetDay();
+        m_statusBar->showMessage(tr("День очищен"), 3000);
+    }
+}
+
+void MainWindow::onAboutClicked()
+{
+    QMessageBox::about(this, tr("О программе QtNutritionDiary"),
+                       tr("<h3>QtNutritionDiary v1.0</h3>"
+                          "<p>Кроссплатформенное приложение для ведения дневника питания.</p>"
+                          "<p>Разработано в рамках курса «Кроссплатформенное программирование».</p>"
+                          "<p><b>Технологии:</b> Qt 6, C++17, CMake, SQLite, HTTP/UDP</p>"
+                          "<p><b>Автор:</b> Козлов Е.А., группа ПИЖ-б-о-24</p>"
+                          "<p><b>Репозиторий:</b> <a href='https://github.com/Exaynts/CrossPlatThroughProject'>GitHub</a></p>"));
+}
+
