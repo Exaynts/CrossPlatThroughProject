@@ -27,6 +27,8 @@ public:
     // Для сохранения в файл
     const QMap<QDate, NutritionDiary*>& allDiaries() const { return m_diaries; }
 
+    void clear();
+
 private:
     QMap<QDate, NutritionDiary*> m_diaries;
     QString m_userName;

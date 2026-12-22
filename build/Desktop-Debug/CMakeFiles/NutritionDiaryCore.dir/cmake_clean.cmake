@@ -18,6 +18,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o.d"
   "CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o"
   "CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o.d"
+  "CMakeFiles/NutritionDiaryCore.dir/data/exportimport.cpp.o"
+  "CMakeFiles/NutritionDiaryCore.dir/data/exportimport.cpp.o.d"
   "CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o"
   "CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o.d"
   "CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o"

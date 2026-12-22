@@ -24,6 +24,7 @@ add_library(NutritionDiaryCore STATIC
 
     data/diarystorage.cpp   data/diarystorage.h
     data/diarydatabase.cpp  data/diarydatabase.h
+    data/exportimport.h     data/exportimport.cpp
 
     network/networkmanager.cpp   network/networkmanager.h
     network/networkdiscovery.cpp network/networkdiscovery.h

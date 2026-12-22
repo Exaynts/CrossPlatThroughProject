@@ -100,6 +100,7 @@
 *   **`MealsContainerWidget`** — динамический контейнер: создаёт/удаляет `MealWidget` в ответ на сигналы `mealAdded`/`mealRemoved`.
 *   **`NormWidget`** — парный ввод мин/макс нормы калорий.
 *   **`DiarySummaryWidget`** — панель итогов с индикатором статуса нормы (недобор / норма / перебор).
+*   **Export/Import** — пользовательский экспорт/импорт всей истории в JSON или XML через `QFileDialog` + `ExportImport` (не путать с внутренним бэкендом `DiaryStorage`) |
 
 ### Скриншоты
 
@@ -129,6 +130,7 @@
 | **События мыши** | Двойной клик для редактирования (`setEditTriggers(DoubleClicked)`), клики по кнопкам | ЛР6 |
 | **Анимации** | `QPropertyAnimation` (раскрытие панели настроек), `QVariantAnimation` (плавный пересчёт калорийности), `QGraphicsOpacityEffect` (fade-in при смене даты), pulse кнопки «Сохранить» | ЛР7–ЛР8 |
 | **Файлы (JSON)** | `DiaryStorage` — резервный бэкенд + формат справочника блюд | ЛР9–ЛР10 |
+| **Экспорт/импорт** | `ExportImport` — запись/чтение в произвольный файл через `QJsonDocument` и `QXmlStreamWriter`/`QXmlStreamReader`; пункты меню «Файл → Экспорт/Импорт JSON/XML» | ЛР9–ЛР10 |
 | **SQLite** | `DiaryDatabase` — основной бэкенд, нормализованная схема (4 таблицы, FK, `ON DELETE CASCADE`), миграция из JSON | ЛР11 |
 | **Сеть HTTP** | `NetworkManager` (`QNetworkAccessManager`) — загрузка справочника блюд | ЛР12–ЛР13 |
 | **Сеть UDP** | `NetworkDiscovery` (`QUdpSocket`) — broadcast-обнаружение устройств в LAN | ЛР14 |

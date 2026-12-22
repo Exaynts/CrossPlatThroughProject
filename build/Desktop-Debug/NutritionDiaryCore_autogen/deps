@@ -18,6 +18,8 @@ NutritionDiaryCore_autogen/timestamp: \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.h \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.cpp \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.h \
+	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/exportimport.cpp \
+	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/exportimport.h \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkdiscovery.cpp \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkdiscovery.h \
 	/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkmanager.cpp \

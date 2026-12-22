@@ -31,6 +31,15 @@ bool DiaryManager::hasRecords(const QDate &date) const
     return false;
 }
 
+void DiaryManager::clear()
+{
+    for (NutritionDiary *diary : std::as_const(m_diaries)) {
+        delete diary;
+    }
+    m_diaries.clear();
+    qDebug() << "[MANAGER] Все дневники очищены";
+}
+
 QList<QDate> DiaryManager::datesWithRecords() const
 {
     QList<QDate> dates;

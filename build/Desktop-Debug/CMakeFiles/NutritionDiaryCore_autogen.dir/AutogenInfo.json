@@ -238,6 +238,12 @@
 			null
 		],
 		[
+			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/exportimport.h",
+			"MU",
+			"QYFM2Z2WYQ/moc_exportimport.cpp",
+			null
+		],
+		[
 			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkdiscovery.h",
 			"MU",
 			"5SSUPNRDSB/moc_networkdiscovery.cpp",
@@ -352,6 +358,11 @@
 		],
 		[
 			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/exportimport.cpp",
 			"MU",
 			null
 		],

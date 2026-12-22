@@ -7,6 +7,7 @@
 #include "diarymanager.h"
 #include "dateselectorwidget.h"
 #include "networkdiscovery.h"
+#include "exportimport.h"
 
 #include <QDebug>
 #include <QWidget>
@@ -30,6 +31,7 @@
 #include <QGraphicsOpacityEffect>
 #include <QHostAddress>
 #include <QStandardPaths>
+#include <QFileDialog>
 
 #define USE_SQLITE 1
 
@@ -212,6 +214,89 @@ void MainWindow::setupUi()
     connect(deleteBtn, &QPushButton::clicked, this, &MainWindow::onDeleteClicked);
     connect(m_saveBtn, &QPushButton::clicked, this, &MainWindow::onSaveClicked);
     connect(m_settingsBtn, &QPushButton::clicked, this, &MainWindow::onSettingsToggled);
+}
+
+void MainWindow::setupMenuBar()
+{
+    m_menuBar = menuBar();
+
+    // ═══════════════════════════════════════════════════════════════
+    // ФАЙЛ
+    // ═══════════════════════════════════════════════════════════════
+    QMenu *fileMenu = m_menuBar->addMenu(tr("Файл"));
+
+    m_saveAction = fileMenu->addAction(tr("Сохранить"), this, &MainWindow::onSaveClicked);
+    m_saveAction->setShortcut(QKeySequence::Save);
+    m_saveAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_saveAction->setToolTip(tr("Сохранить данные в базу (Ctrl+S)"));
+
+    fileMenu->addSeparator();
+
+    fileMenu->addAction(tr("Экспорт в JSON..."), this, &MainWindow::onExportJsonClicked);
+    fileMenu->addAction(tr("Экспорт в XML..."), this, &MainWindow::onExportXmlClicked);
+
+    fileMenu->addSeparator();
+
+    fileMenu->addAction(tr("Импорт из JSON..."), this, &MainWindow::onImportJsonClicked);
+    fileMenu->addAction(tr("Импорт из XML..."), this, &MainWindow::onImportXmlClicked);
+
+    fileMenu->addSeparator();
+
+    QAction *quitAction = fileMenu->addAction(tr("Выход"), this, &QWidget::close);
+    quitAction->setShortcut(QKeySequence::Quit);
+    quitAction->setShortcutContext(Qt::ApplicationShortcut);
+
+    // ═══════════════════════════════════════════════════════════════
+    // ПРАВКА
+    // ═══════════════════════════════════════════════════════════════
+    QMenu *editMenu = m_menuBar->addMenu(tr("Правка"));
+
+    m_addMealAction = editMenu->addAction(tr("Добавить приём пищи"), this, &MainWindow::onAddMealClicked);
+    m_addMealAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+N")));
+    m_addMealAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_addMealAction->setToolTip(tr("Создать новый приём пищи (Ctrl+N)"));
+
+    m_deleteMealAction = editMenu->addAction(tr("Удалить приём пищи"), this, &MainWindow::onDeleteClicked);
+    m_deleteMealAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+D")));
+    m_deleteMealAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_deleteMealAction->setToolTip(tr("Удалить выбранный приём пищи (Ctrl+D)"));
+
+    editMenu->addSeparator();
+
+    m_clearDayAction = editMenu->addAction(tr("Очистить день"), this, &MainWindow::onClearDayClicked);
+    m_clearDayAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+Del")));
+    m_clearDayAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_clearDayAction->setToolTip(tr("Удалить все блюда за текущий день (Ctrl+Shift+Del)"));
+
+    // ═══════════════════════════════════════════════════════════════
+    // ВИД
+    // ═══════════════════════════════════════════════════════════════
+    QMenu *viewMenu = m_menuBar->addMenu(tr("Вид"));
+
+    m_settingsAction = viewMenu->addAction(tr("Панель настроек"), this, &MainWindow::onSettingsToggled);
+    m_settingsAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+,")));
+    m_settingsAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_settingsAction->setCheckable(true);
+    m_settingsAction->setToolTip(tr("Показать/скрыть панель настроек (Ctrl+,)"));
+
+    viewMenu->addSeparator();
+
+    m_loadCatalogAction = viewMenu->addAction(tr("Загрузить справочник блюд"), this, &MainWindow::onLoadCatalogClicked);
+    m_loadCatalogAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+L")));
+    m_loadCatalogAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_loadCatalogAction->setToolTip(tr("Загрузить справочник популярных блюд по HTTP (Ctrl+L)"));
+
+    m_discoverAction = viewMenu->addAction(tr("Найти устройства в сети"), this, &MainWindow::onDiscoverDevicesClicked);
+    m_discoverAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+U")));
+    m_discoverAction->setShortcutContext(Qt::ApplicationShortcut);
+    m_discoverAction->setToolTip(tr("Отправить UDP-broadcast для поиска устройств (Ctrl+U)"));
+
+    // ═══════════════════════════════════════════════════════════════
+    // СПРАВКА
+    // ═══════════════════════════════════════════════════════════════
+    QMenu *helpMenu = m_menuBar->addMenu(tr("Справка"));
+    QAction *aboutAction = helpMenu->addAction(tr("О программе"), this, &MainWindow::onAboutClicked);
+    Q_UNUSED(aboutAction);
 }
 
 void MainWindow::onAddMealClicked()
@@ -510,79 +595,6 @@ void MainWindow::onDeviceFound(const QString &deviceId, const QHostAddress &addr
     qDebug() << "[NETWORK] Устройство:" << deviceId << "по адресу" << address.toString();
 }
 
-void MainWindow::setupMenuBar()
-{
-    m_menuBar = menuBar();
-
-    // ═══════════════════════════════════════════════════════════════
-    // ФАЙЛ
-    // ═══════════════════════════════════════════════════════════════
-    QMenu *fileMenu = m_menuBar->addMenu(tr("Файл"));
-
-    m_saveAction = fileMenu->addAction(tr("Сохранить"), this, &MainWindow::onSaveClicked);
-    m_saveAction->setShortcut(QKeySequence::Save);
-    m_saveAction->setShortcutContext(Qt::ApplicationShortcut);
-    m_saveAction->setToolTip(tr("Сохранить данные в базу (Ctrl+S)"));
-
-    fileMenu->addSeparator();
-
-    QAction *quitAction = fileMenu->addAction(tr("Выход"), this, &QWidget::close);
-    quitAction->setShortcut(QKeySequence::Quit);
-    quitAction->setShortcutContext(Qt::ApplicationShortcut);
-
-    // ═══════════════════════════════════════════════════════════════
-    // ПРАВКА
-    // ═══════════════════════════════════════════════════════════════
-    QMenu *editMenu = m_menuBar->addMenu(tr("Правка"));
-
-    m_addMealAction = editMenu->addAction(tr("Добавить приём пищи"), this, &MainWindow::onAddMealClicked);
-    m_addMealAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+N")));
-    m_addMealAction->setShortcutContext(Qt::ApplicationShortcut);
-    m_addMealAction->setToolTip(tr("Создать новый приём пищи (Ctrl+N)"));
-
-    m_deleteMealAction = editMenu->addAction(tr("Удалить приём пищи"), this, &MainWindow::onDeleteClicked);
-    m_deleteMealAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+D")));
-    m_deleteMealAction->setShortcutContext(Qt::ApplicationShortcut);
-    m_deleteMealAction->setToolTip(tr("Удалить выбранный приём пищи (Ctrl+D)"));
-
-    editMenu->addSeparator();
-
-    m_clearDayAction = editMenu->addAction(tr("Очистить день"), this, &MainWindow::onClearDayClicked);
-    m_clearDayAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+Del")));
-    m_clearDayAction->setShortcutContext(Qt::ApplicationShortcut);
-    m_clearDayAction->setToolTip(tr("Удалить все блюда за текущий день (Ctrl+Shift+Del)"));
-
-    // ═══════════════════════════════════════════════════════════════
-    // ВИД
-    // ═══════════════════════════════════════════════════════════════
-    QMenu *viewMenu = m_menuBar->addMenu(tr("Вид"));
-
-    m_settingsAction = viewMenu->addAction(tr("Панель настроек"), this, &MainWindow::onSettingsToggled);
-    m_settingsAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+,")));
-    m_settingsAction->setShortcutContext(Qt::ApplicationShortcut);
-    m_settingsAction->setCheckable(true);
-    m_settingsAction->setToolTip(tr("Показать/скрыть панель настроек (Ctrl+,)"));
-
-    viewMenu->addSeparator();
-
-    m_loadCatalogAction = viewMenu->addAction(tr("Загрузить справочник блюд"), this, &MainWindow::onLoadCatalogClicked);
-    m_loadCatalogAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+L")));
-    m_loadCatalogAction->setShortcutContext(Qt::ApplicationShortcut);
-    m_loadCatalogAction->setToolTip(tr("Загрузить справочник популярных блюд по HTTP (Ctrl+L)"));
-
-    m_discoverAction = viewMenu->addAction(tr("Найти устройства в сети"), this, &MainWindow::onDiscoverDevicesClicked);
-    m_discoverAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+U")));
-    m_discoverAction->setShortcutContext(Qt::ApplicationShortcut);
-    m_discoverAction->setToolTip(tr("Отправить UDP-broadcast для поиска устройств (Ctrl+U)"));
-
-    // ═══════════════════════════════════════════════════════════════
-    // СПРАВКА
-    // ═══════════════════════════════════════════════════════════════
-    QMenu *helpMenu = m_menuBar->addMenu(tr("Справка"));
-    QAction *aboutAction = helpMenu->addAction(tr("О программе"), this, &MainWindow::onAboutClicked);
-    Q_UNUSED(aboutAction);
-}
-
 void MainWindow::setupStatusBar()
 {
     m_statusBar = statusBar();
@@ -630,3 +642,87 @@ void MainWindow::onAboutClicked()
                           "<p><b>Репозиторий:</b> <a href='https://github.com/Exaynts/CrossPlatThroughProject'>GitHub</a></p>"));
 }
 
+void MainWindow::onExportJsonClicked()
+{
+    QString path = QFileDialog::getSaveFileName(this,
+                                                tr("Экспорт в JSON"),
+                                                QDir(QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation))
+                                                    .filePath("diary_export.json"),
+                                                tr("JSON-файлы (*.json)"));
+    if (path.isEmpty()) return;
+
+    if (ExportImport::exportToJson(*m_diaryManager, path)) {
+        if (m_statusBar)
+            m_statusBar->showMessage(tr("Экспорт в JSON выполнен: ") + path, 5000);
+    } else {
+        QMessageBox::warning(this, tr("Ошибка экспорта"),
+                             tr("Не удалось экспортировать данные в JSON."));
+    }
+}
+
+void MainWindow::onExportXmlClicked()
+{
+    QString path = QFileDialog::getSaveFileName(this,
+                                                tr("Экспорт в XML"),
+                                                QDir(QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation))
+                                                    .filePath("diary_export.xml"),
+                                                tr("XML-файлы (*.xml)"));
+    if (path.isEmpty()) return;
+
+    if (ExportImport::exportToXml(*m_diaryManager, path)) {
+        if (m_statusBar)
+            m_statusBar->showMessage(tr("Экспорт в XML выполнен: ") + path, 5000);
+    } else {
+        QMessageBox::warning(this, tr("Ошибка экспорта"),
+                             tr("Не удалось экспортировать данные в XML."));
+    }
+}
+
+void MainWindow::onImportJsonClicked()
+{
+    QString path = QFileDialog::getOpenFileName(this,
+                                                tr("Импорт из JSON"),
+                                                QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation),
+                                                tr("JSON-файлы (*.json)"));
+    if (path.isEmpty()) return;
+
+    auto answer = QMessageBox::question(this, tr("Подтверждение импорта"),
+                                        tr("Импорт заменит все текущие данные.\nПродолжить?"),
+                                        QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+    if (answer != QMessageBox::Yes) return;
+
+    if (ExportImport::importFromJson(*m_diaryManager, path)) {
+        // Перезагружаем текущий день в UI
+        onDateChanged(m_currentDiary ? m_currentDiary->date() : QDate::currentDate());
+        m_dateSelector->setHighlightedDates(m_diaryManager->datesWithRecords());
+        if (m_statusBar)
+            m_statusBar->showMessage(tr("Импорт из JSON выполнен: ") + path, 5000);
+    } else {
+        QMessageBox::warning(this, tr("Ошибка импорта"),
+                             tr("Не удалось импортировать данные из JSON."));
+    }
+}
+
+void MainWindow::onImportXmlClicked()
+{
+    QString path = QFileDialog::getOpenFileName(this,
+                                                tr("Импорт из XML"),
+                                                QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation),
+                                                tr("XML-файлы (*.xml)"));
+    if (path.isEmpty()) return;
+
+    auto answer = QMessageBox::question(this, tr("Подтверждение импорта"),
+                                        tr("Импорт заменит все текущие данные.\nПродолжить?"),
+                                        QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+    if (answer != QMessageBox::Yes) return;
+
+    if (ExportImport::importFromXml(*m_diaryManager, path)) {
+        onDateChanged(m_currentDiary ? m_currentDiary->date() : QDate::currentDate());
+        m_dateSelector->setHighlightedDates(m_diaryManager->datesWithRecords());
+        if (m_statusBar)
+            m_statusBar->showMessage(tr("Импорт из XML выполнен: ") + path, 5000);
+    } else {
+        QMessageBox::warning(this, tr("Ошибка импорта"),
+                             tr("Не удалось импортировать данные из XML."));
+    }
+}

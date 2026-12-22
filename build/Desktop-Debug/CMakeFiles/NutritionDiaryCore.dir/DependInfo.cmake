@@ -17,6 +17,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/core/nutritiondiary.cpp" "CMakeFiles/NutritionDiaryCore.dir/core/nutritiondiary.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/core/nutritiondiary.cpp.o.d"
   "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarydatabase.cpp" "CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/data/diarydatabase.cpp.o.d"
   "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/diarystorage.cpp" "CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/data/diarystorage.cpp.o.d"
+  "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/data/exportimport.cpp" "CMakeFiles/NutritionDiaryCore.dir/data/exportimport.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/data/exportimport.cpp.o.d"
   "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkdiscovery.cpp" "CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/network/networkdiscovery.cpp.o.d"
   "/home/Jamushka/Projects/CrossPlatProg/CrossPlatThroughProject/network/networkmanager.cpp" "CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o" "gcc" "CMakeFiles/NutritionDiaryCore.dir/network/networkmanager.cpp.o.d"
   )

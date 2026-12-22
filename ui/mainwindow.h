@@ -59,6 +59,11 @@ private slots:
     void onClearDayClicked();
     void onAboutClicked();
 
+    void onExportJsonClicked();
+    void onExportXmlClicked();
+    void onImportJsonClicked();
+    void onImportXmlClicked();
+
 private:
     void setupUi();
     void setupMenuBar();
