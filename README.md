@@ -294,6 +294,9 @@ windeployqt ..\dist\windows\QtNutritionDiary.exe
 
 `windeployqt` автоматически копирует `Qt6Core.dll`, `Qt6Gui.dll`, `Qt6Widgets.dll`, `Qt6Sql.dll`, `Qt6Network.dll`, платформенный плагин `platforms/qwindows.dll` и драйвер БД `sqldrivers/qsqlite.dll`.
 
+Был настроен gitHub Actions, позволяющий проводить автоматическую сборку проекта при коммите:
+![Build Status](https://github.com/Exaynts/CrossPlatThroughProject/actions/workflows/build.yml/badge.svg)
+
 ## Зависимости и системные требования
 
 Для сборки и запуска приложения требуются следующие компоненты.

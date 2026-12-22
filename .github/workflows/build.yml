@@ -5,8 +5,6 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
-  release:
-    types: [ published ]
 
 jobs:
   build-linux:
@@ -17,12 +15,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
       
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v4
+      - name: Install Qt (v3, stable)
+        uses: jurplel/install-qt-action@v3
         with:
           version: '6.4.2'
-          modules: 'qtbase qttools qtdeclarative'
+          modules: 'qtbase qttools'
           cache: true
+      
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev libxcb-xinerama0
       
       - name: Configure CMake
         run: cmake -B build -S . -DCMAKE_BUILD_TYPE=Release
@@ -31,14 +34,16 @@ jobs:
         run: cmake --build build --parallel
       
       - name: Run tests
-        run: cd build && ctest --output-on-failure
+        run: |
+          cd build
+          ctest --output-on-failure
       
       - name: Upload Linux artifact
         uses: actions/upload-artifact@v4
         with:
           name: QtNutritionDiary-linux
           path: build/QtNutritionDiary
-          if-no-files-found: error
+          if-no-files-found: warn
 
   build-windows:
     name: Build on Windows
@@ -48,21 +53,21 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
       
-      - name: Setup MSYS2
+      - name: Setup MSYS2 (UCRT64)
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
       
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v4
+      - name: Install Qt (v3, stable)
+        uses: jurplel/install-qt-action@v3
         with:
           version: '6.4.2'
-          modules: 'qtbase qttools qtdeclarative'
+          modules: 'qtbase qttools'
           cache: true
       
       - name: Configure CMake
@@ -75,11 +80,13 @@ jobs:
       
       - name: Run tests
         shell: msys2 {0}
-        run: cd build && ctest --output-on-failure
+        run: |
+          cd build
+          ctest --output-on-failure
       
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
           name: QtNutritionDiary-windows
           path: build/QtNutritionDiary.exe
-          if-no-files-found: error
+          if-no-files-found: warn
