@@ -100,14 +100,15 @@ void MealsContainerWidget::onDeleteMealRequested(MealWidget *widget)
 
 void MealsContainerWidget::setDiary(NutritionDiary *newDiary)
 {
-    if (m_diary == newDiary) return;
+    if (m_diary.data() == newDiary) return;
 
-    // Отключить старые сигналы от менеджера/модели
+    // Отключаемся от СТАРОГО дневника, только если он ещё жив
+    // (QPointer сам станет nullptr, если дневник уже удалён через clear()).
     if (m_diary) {
-        disconnect(m_diary, nullptr, this, nullptr);
+        disconnect(m_diary.data(), nullptr, this, nullptr);
     }
 
-    // Очиcтить старый интерфейс
+    // Очищаем старый интерфейс
     for (MealWidget *w : m_mealWidgets) {
         m_mealsLayout->removeWidget(w);
         w->deleteLater();
@@ -117,8 +118,8 @@ void MealsContainerWidget::setDiary(NutritionDiary *newDiary)
     m_diary = newDiary;
     if (!m_diary) return;
 
-    connect(m_diary, &NutritionDiary::mealAdded, this, &MealsContainerWidget::onMealAdded);
-    connect(m_diary, &NutritionDiary::mealRemoved, this, &MealsContainerWidget::onMealRemoved);
+    connect(m_diary.data(), &NutritionDiary::mealAdded, this, &MealsContainerWidget::onMealAdded);
+    connect(m_diary.data(), &NutritionDiary::mealRemoved, this, &MealsContainerWidget::onMealRemoved);
 
     for (Meal *meal : m_diary->meals()) {
         onMealAdded(meal);

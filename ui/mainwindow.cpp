@@ -67,6 +67,7 @@ MainWindow::MainWindow(QWidget *parent)
 #endif
 
     m_currentDiary = m_diaryManager->getDiary(QDate::currentDate());
+    m_currentDate = QDate::currentDate();
 
     setupUi();
     setupMenuBar();      // ← обязательно
@@ -459,23 +460,21 @@ void MainWindow::animateDateTransition()
 void MainWindow::onDateChanged(const QDate &date)
 {
     if (m_currentDiary) {
-        disconnect(m_currentDiary, nullptr, this, nullptr);
+        disconnect(m_currentDiary.data(), nullptr, this, nullptr);
     }
 
     m_currentDiary = m_diaryManager->getDiary(date);
-    m_mealsWidget->setDiary(m_currentDiary);
+    m_mealsWidget->setDiary(m_currentDiary.data());
 
-    connect(m_currentDiary, &NutritionDiary::dailyTotalChanged, this, &MainWindow::onDailyTotalChanged);
-    connect(m_currentDiary, &NutritionDiary::normStatusChanged, this, &MainWindow::onNormStatusChanged);
+    connect(m_currentDiary.data(), &NutritionDiary::dailyTotalChanged, this, &MainWindow::onDailyTotalChanged);
+    connect(m_currentDiary.data(), &NutritionDiary::normStatusChanged, this, &MainWindow::onNormStatusChanged);
 
     onDailyTotalChanged(m_currentDiary->dailyTotal());
     onNormStatusChanged(m_currentDiary->normStatus(), m_currentDiary->dailyTotal());
 
     m_dateSelector->setHighlightedDates(m_diaryManager->datesWithRecords());
-
     animateDateTransition();
 
-    // Обновляем статус-бар
     if (m_dateLabel) {
         m_dateLabel->setText(tr("Дата: ") + date.toString("dd.MM.yyyy"));
     }
@@ -693,7 +692,7 @@ void MainWindow::onImportJsonClicked()
 
     if (ExportImport::importFromJson(*m_diaryManager, path)) {
         // Перезагружаем текущий день в UI
-        onDateChanged(m_currentDiary ? m_currentDiary->date() : QDate::currentDate());
+        onDateChanged(m_currentDate);
         m_dateSelector->setHighlightedDates(m_diaryManager->datesWithRecords());
         if (m_statusBar)
             m_statusBar->showMessage(tr("Импорт из JSON выполнен: ") + path, 5000);
@@ -717,7 +716,7 @@ void MainWindow::onImportXmlClicked()
     if (answer != QMessageBox::Yes) return;
 
     if (ExportImport::importFromXml(*m_diaryManager, path)) {
-        onDateChanged(m_currentDiary ? m_currentDiary->date() : QDate::currentDate());
+        onDateChanged(m_currentDate);
         m_dateSelector->setHighlightedDates(m_diaryManager->datesWithRecords());
         if (m_statusBar)
             m_statusBar->showMessage(tr("Импорт из XML выполнен: ") + path, 5000);

@@ -24,7 +24,7 @@ private slots:
     void onDeleteMealRequested(MealWidget *widget);
 
 private:
-    NutritionDiary *m_diary;
+    QPointer<NutritionDiary> m_diary;
     QVBoxLayout *m_mealsLayout;
     QList<MealWidget*> m_mealWidgets;
 };

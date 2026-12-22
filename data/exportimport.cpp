@@ -23,7 +23,7 @@ bool ExportImport::exportToJson(const DiaryManager &manager, const QString &file
 
     QJsonArray daysArr;
     for (const QDate &date : manager.datesWithRecords()) {
-        NutritionDiary *diary = manager.getDiary(date);
+        NutritionDiary *diary = manager.allDiaries().value(date, nullptr);
         if (!diary) continue;
 
         QJsonObject dayObj;
@@ -88,7 +88,7 @@ bool ExportImport::exportToXml(const DiaryManager &manager, const QString &fileP
     xml.writeEndElement();
 
     for (const QDate &date : manager.datesWithRecords()) {
-        NutritionDiary *diary = manager.getDiary(date);
+        NutritionDiary *diary = manager.allDiaries().value(date, nullptr);
         if (!diary) continue;
 
         xml.writeStartElement("day");
@@ -198,7 +198,7 @@ bool ExportImport::importFromXml(DiaryManager &manager, const QString &filePath)
         QXmlStreamReader::TokenType token = xml.readNext();
         if (token != QXmlStreamReader::StartElement) continue;
 
-        const QStringRef name = xml.name();
+        const QString name = xml.name().toString();
         const QXmlStreamAttributes attrs = xml.attributes();
 
         if (name == "profile") {

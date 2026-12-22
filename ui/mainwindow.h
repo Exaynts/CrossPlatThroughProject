@@ -1,15 +1,17 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include <QMainWindow>
-#include <QPointer>
-#include <QTimer>
-#include <QPropertyAnimation>
-#include <QVariantAnimation>
-#include <QHostAddress>
 #include "nutritiondiary.h"
 #include "diarymanager.h"
 #include "networkmanager.h"
+
+#include <QMainWindow>
+#include <QPointer>
+#include <QTimer>
+#include <QTime>
+#include <QPropertyAnimation>
+#include <QVariantAnimation>
+#include <QHostAddress>
 
 #include <QMenuBar>
 #include <QStatusBar>
@@ -18,7 +20,6 @@
 #include <QLabel>
 #include <QMessageBox>
 #include <QStandardPaths>
-#include <QTime>
 
 class QVBoxLayout;
 class QHBoxLayout;
@@ -90,7 +91,8 @@ private:
     QLabel *m_saveStatusLabel;
 
     DiaryManager *m_diaryManager;
-    NutritionDiary *m_currentDiary;
+    QPointer<NutritionDiary> m_currentDiary;
+    QDate m_currentDate;
     QTimer *m_autoSaveTimer;
     NetworkManager *m_networkManager;
     NetworkDiscovery *m_networkDiscovery;
