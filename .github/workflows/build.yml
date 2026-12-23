@@ -84,15 +84,36 @@ jobs:
       - name: Deploy Qt DLLs for tests
         shell: msys2 {0}
         run: |
-          # Копируем Qt-библиотеки и плагины рядом с тестовым exe
+          # Конвертируем Windows-путь Qt в MSYS2-формат (/c/... вместо C:\...)
+          QT_BIN=$(cygpath -u "${QT_ROOT_DIR}/bin")
+          QT_PLUGINS=$(cygpath -u "${QT_ROOT_DIR}/plugins")
+          
+          # Добавляем Qt bin и MinGW runtime в PATH MSYS2
+          export PATH="${QT_BIN}:/ucrt64/bin:${PATH}"
+          
+          # Запускаем windeployqt для тестового exe
           windeployqt build/QtNutritionDiaryTests.exe
-          # Копируем MinGW runtime (libgcc, libstdc++, libwinpthread)
-          cp /ucrt64/bin/libgcc_s_seh-1.dll build/
-          cp /ucrt64/bin/libstdc++-6.dll build/
-          cp /ucrt64/bin/libwinpthread-1.dll build/
-          # Копируем Qt-библиотеки (на случай если windeployqt не всё подхватил)
-          cp ${QT_ROOT_DIR}/bin/Qt6Core.dll build/ 2>/dev/null || true
-          cp ${QT_ROOT_DIR}/bin/Qt6Gui.dll build/ 2>/dev/null || true
-          cp ${QT_ROOT_DIR}/bin/Qt6Widgets.dll build/ 2>/dev/null || true
-          cp ${QT_ROOT_DIR}/bin/Qt6Test.dll build/ 2>/dev/null || true
-          # Платформенный плагин (об
+          
+          # Копируем платформенный плагин (на случай если windeployqt пропустил)
+          mkdir -p build/platforms
+          cp "${QT_PLUGINS}/platforms/qwindows.dll" build/platforms/
+
+      - name: Run tests
+        shell: msys2 {0}
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          # Снова добавляем Qt bin и MinGW runtime в PATH
+          QT_BIN=$(cygpath -u "${QT_ROOT_DIR}/bin")
+          export PATH="${QT_BIN}:/ucrt64/bin:${PATH}"
+          export QT_PLUGIN_PATH="$(cygpath -u "${QT_ROOT_DIR}/plugins")"
+          
+          cd build
+          ctest --output-on-failure
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: QtNutritionDiary-windows
+          path: build/QtNutritionDiary.exe
+          if-no-files-found: warn
