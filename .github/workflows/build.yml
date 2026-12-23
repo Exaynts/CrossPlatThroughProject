@@ -67,6 +67,7 @@ jobs:
             mingw-w64-ucrt-x86_64-ninja
 
       - name: Install Qt (MinGW build)
+        id: install-qt
         uses: jurplel/install-qt-action@v3
         with:
           version: '6.4.2'
@@ -84,44 +85,42 @@ jobs:
       - name: Deploy Qt DLLs for tests
         shell: powershell
         run: |
-          # Находим путь к Qt через переменную CMake, которую устанавливает install-qt-action
-          $qtBin = "$env:Qt6_DIR\..\..\bin"
-          if (-not (Test-Path $qtBin)) {
-            # Fallback: стандартный путь для GitHub runners
-            $qtBin = "C:\Qt\6.4.2\mingw_64\bin"
+          # Получаем путь к Qt из output шага install-qt
+          $qtPath = "${{ steps.install-qt.outputs.qt-path }}"
+          Write-Host "Qt path: $qtPath"
+          
+          $windeployqt = Join-Path $qtPath "bin\windeployqt.exe"
+          Write-Host "windeployqt: $windeployqt"
+          
+          if (Test-Path $windeployqt) {
+            & $windeployqt build\QtNutritionDiaryTests.exe
+          } else {
+            Write-Host "windeployqt not found at $windeployqt, searching..."
+            $found = Get-ChildItem -Path $qtPath -Recurse -Filter "windeployqt.exe" | Select-Object -First 1
+            if ($found) {
+              Write-Host "Found at: $($found.FullName)"
+              & $found.FullName build\QtNutritionDiaryTests.exe
+            } else {
+              Write-Host "ERROR: windeployqt.exe not found"
+              exit 1
+            }
           }
-          
-          # Добавляем Qt bin в PATH
-          $env:PATH = "$qtBin;$env:PATH"
-          
-          # Запускаем windeployqt
-          & "$qtBin\windeployqt.exe" build\QtNutritionDiaryTests.exe
           
           # Копируем платформенный плагин
-          $qtPlugins = "$env:Qt6_DIR\..\..\plugins"
-          if (-not (Test-Path $qtPlugins)) {
-            $qtPlugins = "C:\Qt\6.4.2\mingw_64\plugins"
+          $platformsSrc = Join-Path $qtPath "plugins\platforms\qwindows.dll"
+          if (Test-Path $platformsSrc) {
+            New-Item -ItemType Directory -Force -Path build\platforms | Out-Null
+            Copy-Item $platformsSrc build\platforms\
           }
-          New-Item -ItemType Directory -Force -Path build\platforms | Out-Null
-          Copy-Item "$qtPlugins\platforms\qwindows.dll" build\platforms\
 
       - name: Run tests
         shell: powershell
         env:
           QT_QPA_PLATFORM: offscreen
+          QT_PLUGIN_PATH: ${{ steps.install-qt.outputs.qt-path }}\plugins
         run: |
-          # Находим путь к Qt
-          $qtBin = "$env:Qt6_DIR\..\..\bin"
-          if (-not (Test-Path $qtBin)) {
-            $qtBin = "C:\Qt\6.4.2\mingw_64\bin"
-          }
-          $env:PATH = "$qtBin;$env:PATH"
-          
-          $qtPlugins = "$env:Qt6_DIR\..\..\plugins"
-          if (-not (Test-Path $qtPlugins)) {
-            $qtPlugins = "C:\Qt\6.4.2\mingw_64\plugins"
-          }
-          $env:QT_PLUGIN_PATH = $qtPlugins
+          $qtPath = "${{ steps.install-qt.outputs.qt-path }}"
+          $env:PATH = "$qtPath\bin;$env:PATH"
           
           cd build
           ctest --output-on-failure
