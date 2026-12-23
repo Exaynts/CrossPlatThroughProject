@@ -82,32 +82,19 @@ jobs:
         run: cmake --build build
 
       - name: Deploy Qt DLLs for tests
-        shell: msys2 {0}
+        shell: cmd
         run: |
-          # Конвертируем Windows-путь Qt в MSYS2-формат (/c/... вместо C:\...)
-          QT_BIN=$(cygpath -u "${QT_ROOT_DIR}/bin")
-          QT_PLUGINS=$(cygpath -u "${QT_ROOT_DIR}/plugins")
-          
-          # Добавляем Qt bin и MinGW runtime в PATH MSYS2
-          export PATH="${QT_BIN}:/ucrt64/bin:${PATH}"
-          
-          # Запускаем windeployqt для тестового exe
-          windeployqt build/QtNutritionDiaryTests.exe
-          
-          # Копируем платформенный плагин (на случай если windeployqt пропустил)
-          mkdir -p build/platforms
-          cp "${QT_PLUGINS}/platforms/qwindows.dll" build/platforms/
+          echo QT_ROOT_DIR=%QT_ROOT_DIR%
+          "%QT_ROOT_DIR%\bin\windeployqt.exe" build\QtNutritionDiaryTests.exe
+          mkdir build\platforms 2>nul
+          copy "%QT_ROOT_DIR%\plugins\platforms\qwindows.dll" build\platforms\
 
       - name: Run tests
-        shell: msys2 {0}
+        shell: cmd
         env:
           QT_QPA_PLATFORM: offscreen
+          QT_PLUGIN_PATH: ${{ env.QT_ROOT_DIR }}\plugins
         run: |
-          # Снова добавляем Qt bin и MinGW runtime в PATH
-          QT_BIN=$(cygpath -u "${QT_ROOT_DIR}/bin")
-          export PATH="${QT_BIN}:/ucrt64/bin:${PATH}"
-          export QT_PLUGIN_PATH="$(cygpath -u "${QT_ROOT_DIR}/plugins")"
-          
           cd build
           ctest --output-on-failure
 
@@ -115,5 +102,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: QtNutritionDiary-windows
-          path: build/QtNutritionDiary.exe
+          path: build\QtNutritionDiary.exe
           if-no-files-found: warn
