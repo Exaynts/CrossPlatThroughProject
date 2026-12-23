@@ -67,7 +67,6 @@ jobs:
             mingw-w64-ucrt-x86_64-ninja
 
       - name: Install Qt (MinGW build)
-        id: install-qt
         uses: jurplel/install-qt-action@v3
         with:
           version: '6.4.2'
@@ -85,9 +84,14 @@ jobs:
       - name: Deploy Qt DLLs for tests
         shell: powershell
         run: |
-          # Получаем путь к Qt из output шага install-qt
-          $qtPath = "${{ steps.install-qt.outputs.qt-path }}"
+          # Стандартный путь установки Qt на GitHub runners
+          $qtPath = "${{ github.workspace }}\Qt\6.4.2\mingw_64"
           Write-Host "Qt path: $qtPath"
+          
+          if (-not (Test-Path $qtPath)) {
+            Write-Host "ERROR: Qt not found at $qtPath"
+            exit 1
+          }
           
           $windeployqt = Join-Path $qtPath "bin\windeployqt.exe"
           Write-Host "windeployqt: $windeployqt"
@@ -95,15 +99,8 @@ jobs:
           if (Test-Path $windeployqt) {
             & $windeployqt build\QtNutritionDiaryTests.exe
           } else {
-            Write-Host "windeployqt not found at $windeployqt, searching..."
-            $found = Get-ChildItem -Path $qtPath -Recurse -Filter "windeployqt.exe" | Select-Object -First 1
-            if ($found) {
-              Write-Host "Found at: $($found.FullName)"
-              & $found.FullName build\QtNutritionDiaryTests.exe
-            } else {
-              Write-Host "ERROR: windeployqt.exe not found"
-              exit 1
-            }
+            Write-Host "ERROR: windeployqt not found"
+            exit 1
           }
           
           # Копируем платформенный плагин
@@ -117,9 +114,9 @@ jobs:
         shell: powershell
         env:
           QT_QPA_PLATFORM: offscreen
-          QT_PLUGIN_PATH: ${{ steps.install-qt.outputs.qt-path }}\plugins
+          QT_PLUGIN_PATH: ${{ github.workspace }}\Qt\6.4.2\mingw_64\plugins
         run: |
-          $qtPath = "${{ steps.install-qt.outputs.qt-path }}"
+          $qtPath = "${{ github.workspace }}\Qt\6.4.2\mingw_64"
           $env:PATH = "$qtPath\bin;$env:PATH"
           
           cd build
