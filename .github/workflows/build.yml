@@ -82,19 +82,47 @@ jobs:
         run: cmake --build build
 
       - name: Deploy Qt DLLs for tests
-        shell: cmd
+        shell: powershell
         run: |
-          echo QT_ROOT_DIR=%QT_ROOT_DIR%
-          "%QT_ROOT_DIR%\bin\windeployqt.exe" build\QtNutritionDiaryTests.exe
-          mkdir build\platforms 2>nul
-          copy "%QT_ROOT_DIR%\plugins\platforms\qwindows.dll" build\platforms\
+          # Находим путь к Qt через переменную CMake, которую устанавливает install-qt-action
+          $qtBin = "$env:Qt6_DIR\..\..\bin"
+          if (-not (Test-Path $qtBin)) {
+            # Fallback: стандартный путь для GitHub runners
+            $qtBin = "C:\Qt\6.4.2\mingw_64\bin"
+          }
+          
+          # Добавляем Qt bin в PATH
+          $env:PATH = "$qtBin;$env:PATH"
+          
+          # Запускаем windeployqt
+          & "$qtBin\windeployqt.exe" build\QtNutritionDiaryTests.exe
+          
+          # Копируем платформенный плагин
+          $qtPlugins = "$env:Qt6_DIR\..\..\plugins"
+          if (-not (Test-Path $qtPlugins)) {
+            $qtPlugins = "C:\Qt\6.4.2\mingw_64\plugins"
+          }
+          New-Item -ItemType Directory -Force -Path build\platforms | Out-Null
+          Copy-Item "$qtPlugins\platforms\qwindows.dll" build\platforms\
 
       - name: Run tests
-        shell: cmd
+        shell: powershell
         env:
           QT_QPA_PLATFORM: offscreen
-          QT_PLUGIN_PATH: ${{ env.QT_ROOT_DIR }}\plugins
         run: |
+          # Находим путь к Qt
+          $qtBin = "$env:Qt6_DIR\..\..\bin"
+          if (-not (Test-Path $qtBin)) {
+            $qtBin = "C:\Qt\6.4.2\mingw_64\bin"
+          }
+          $env:PATH = "$qtBin;$env:PATH"
+          
+          $qtPlugins = "$env:Qt6_DIR\..\..\plugins"
+          if (-not (Test-Path $qtPlugins)) {
+            $qtPlugins = "C:\Qt\6.4.2\mingw_64\plugins"
+          }
+          $env:QT_PLUGIN_PATH = $qtPlugins
+          
           cd build
           ctest --output-on-failure
 
