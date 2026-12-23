@@ -56,17 +56,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup MSYS2 (UCRT64)
-        uses: msys2/setup-msys2@v2
-        with:
-          msystem: UCRT64
-          update: true
-          install: >-
-            mingw-w64-ucrt-x86_64-gcc
-            mingw-w64-ucrt-x86_64-cmake
-            mingw-w64-ucrt-x86_64-ninja
+      - name: Setup MinGW
+        shell: bash
+        run: |
+          choco install mingw -y --version=11.2.0
+          echo "C:\\msys64\\mingw64\\bin" >> $GITHUB_PATH
+          echo "C:\\ProgramData\\chocolatey\\bin" >> $GITHUB_PATH
 
-      - name: Install Qt (MinGW build)
+      - name: Install Qt
         uses: jurplel/install-qt-action@v3
         with:
           version: '6.4.2'
@@ -74,51 +71,20 @@ jobs:
           cache: true
 
       - name: Configure CMake
-        shell: msys2 {0}
-        run: cmake -B build -S . -G Ninja -DCMAKE_BUILD_TYPE=Release
+        shell: bash
+        run: cmake -B build -S . -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
 
       - name: Build
-        shell: msys2 {0}
-        run: cmake --build build
+        shell: bash
+        run: cmake --build build --parallel
 
-      - name: Deploy Qt DLLs for tests
-        shell: powershell
-        run: |
-          # Стандартный путь установки Qt на GitHub runners
-          $qtPath = "${{ github.workspace }}\Qt\6.4.2\mingw_64"
-          Write-Host "Qt path: $qtPath"
-          
-          if (-not (Test-Path $qtPath)) {
-            Write-Host "ERROR: Qt not found at $qtPath"
-            exit 1
-          }
-          
-          $windeployqt = Join-Path $qtPath "bin\windeployqt.exe"
-          Write-Host "windeployqt: $windeployqt"
-          
-          if (Test-Path $windeployqt) {
-            & $windeployqt build\QtNutritionDiaryTests.exe
-          } else {
-            Write-Host "ERROR: windeployqt not found"
-            exit 1
-          }
-          
-          # Копируем платформенный плагин
-          $platformsSrc = Join-Path $qtPath "plugins\platforms\qwindows.dll"
-          if (Test-Path $platformsSrc) {
-            New-Item -ItemType Directory -Force -Path build\platforms | Out-Null
-            Copy-Item $platformsSrc build\platforms\
-          }
+      - name: Deploy Qt DLLs
+        shell: bash
+        run: windeployqt build/QtNutritionDiaryTests.exe
 
       - name: Run tests
-        shell: powershell
-        env:
-          QT_QPA_PLATFORM: offscreen
-          QT_PLUGIN_PATH: ${{ github.workspace }}\Qt\6.4.2\mingw_64\plugins
+        shell: bash
         run: |
-          $qtPath = "${{ github.workspace }}\Qt\6.4.2\mingw_64"
-          $env:PATH = "$qtPath\bin;$env:PATH"
-          
           cd build
           ctest --output-on-failure
 
@@ -126,5 +92,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: QtNutritionDiary-windows
-          path: build\QtNutritionDiary.exe
+          path: build/QtNutritionDiary.exe
           if-no-files-found: warn
